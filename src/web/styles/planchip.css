@@ -1,0 +1,516 @@
+/*
+ * The small copy of the hotel's plan on the play screen.
+ * Owner: the plan builder. Class prefix: chip-
+ * Loaded by App.tsx after circle.css.
+ *
+ * The chip shows this floor's parchment, small, where one is painted. Also here:
+ * the old drawing of the tower (src/web/plan/Section.tsx), kept for a floor with
+ * no parchment, the plate before each film, and the tiny tower in a film's corner.
+ */
+
+/* ---------- the drawing ---------- */
+
+.chip-section {
+  display: block;
+  overflow: hidden;
+}
+
+.chip-label {
+  font-family: var(--font-label);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  fill: var(--paper-ink);
+}
+
+.chip-label--quiet {
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  fill: rgba(28, 21, 18, 0.78);
+}
+
+.chip-here {
+  font-family: var(--font-label);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  fill: #c8352f;
+}
+
+.chip-pencil {
+  font-family: var(--font-hand);
+  fill: #9d1b2a;
+}
+
+.chip-stamp {
+  font-family: var(--font-label);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  fill: #9d1b2a;
+  fill-opacity: 0.88;
+}
+
+.chip-numeral {
+  font-family: var(--font-display);
+  font-style: italic;
+  fill: var(--paper-ink);
+  fill-opacity: 0.3;
+}
+
+/* YOU ARE HERE: a slow ring round the dot, every 2.4 seconds */
+.chip-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chip-ring 2.4s ease-out infinite;
+}
+
+@keyframes chip-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip-ring {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+.chip-tower {
+  flex: none;
+  display: block;
+  padding: 0.3rem 0.25rem;
+  background: var(--paper);
+  box-shadow:
+    inset 0 0 0 1px rgba(28, 21, 18, 0.4),
+    0 6px 14px -8px rgba(0, 0, 0, 0.85);
+}
+
+.has-mat-paper .chip-tower {
+  background:
+    linear-gradient(rgba(239, 230, 210, 0.65), rgba(239, 230, 210, 0.65)),
+    var(--img-mat-paper) center / cover;
+}
+
+.chip-tower .chip-section {
+  width: 3.4rem;
+  height: auto;
+  aspect-ratio: 12.7 / 37.2;
+}
+
+.chip-mark {
+  display: none;
+}
+
+/* this floor's parchment, small: a photograph lying on the desk, a little askew.
+   Named twice over so the paper mount given to the old drawing's mark, further down, does not come back under it. */
+.chip-tower.chip-tower--sheet,
+.chip-mark.chip-mark--sheet,
+.has-mat-paper .chip-tower.chip-tower--sheet,
+.has-mat-paper .chip-mark.chip-mark--sheet {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+
+.chip-sheet {
+  position: relative;
+  display: block;
+  width: 7.4rem;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border-radius: 2px;
+  rotate: -1.6deg;
+  box-shadow:
+    0 0 0 1px rgba(12, 8, 6, 0.9),
+    0 0 0 2px rgba(201, 161, 90, 0.35),
+    0 10px 18px -8px rgba(0, 0, 0, 0.9);
+}
+
+.chip-sheet--small {
+  width: 3.5rem;
+  rotate: -2deg;
+}
+
+/* a little closer than the whole picture: the drafted floor, not the desk round it */
+.chip-sheet-in {
+  position: absolute;
+  inset: 0;
+  scale: 1.16;
+}
+
+.chip-sheet-pic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.chip-sheet-me,
+.chip-sheet-guest {
+  position: absolute;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.chip-sheet-me {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: #c8352f;
+  box-shadow: 0 0 0 1px rgba(58, 14, 10, 0.8);
+}
+
+.chip-sheet--small .chip-sheet-me {
+  width: 0.34rem;
+  height: 0.34rem;
+}
+
+/* while it answers: a ring goes out from my dot */
+.chip-sheet.is-answering .chip-sheet-me::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1.5px solid #c8352f;
+  border-radius: 50%;
+  animation: chip-ring 1.5s ease-out infinite;
+}
+
+.chip-sheet-guest {
+  border: 1.3px solid rgba(157, 27, 42, 0.85);
+  border-radius: 48% 52% 55% 45% / 53% 46% 54% 47%;
+  rotate: -8deg;
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip-sheet.is-answering .chip-sheet-me::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+.chip-words {
+  display: grid;
+  gap: 0.22rem;
+  min-width: 0;
+}
+
+.chip-title {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.26em;
+  color: var(--brass);
+}
+
+.chip-line,
+.chip-guest {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+}
+
+.chip-guest {
+  color: var(--candle);
+}
+
+.chip-count {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(242, 233, 218, 0.72);
+}
+
+@media (max-width: 1099px) {
+  .chip-tower {
+    display: none;
+  }
+
+  .chip-mark {
+    display: block;
+    flex: none;
+    padding: 0.22rem;
+    background: var(--paper);
+    box-shadow:
+      inset 0 0 0 1px rgba(28, 21, 18, 0.4),
+      0 6px 14px -8px rgba(0, 0, 0, 0.85);
+  }
+
+  .has-mat-paper .chip-mark {
+    background:
+      linear-gradient(rgba(239, 230, 210, 0.65), rgba(239, 230, 210, 0.65)),
+      var(--img-mat-paper) center / cover;
+  }
+
+  .chip-mark .chip-section {
+    width: 1.75rem;
+    height: auto;
+    aspect-ratio: 10.6 / 17.5;
+  }
+
+  .chip-words {
+    gap: 0.15rem;
+  }
+}
+
+/* ---------- the plate before each film: where am I ---------- */
+
+/* above the film (.cine is 60), so it can stand in front of it */
+.chip-plate {
+  position: fixed;
+  inset: 0;
+  z-index: 61;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: hidden;
+  color: var(--bone);
+  background:
+    radial-gradient(110% 70% at 50% 30%, rgba(240, 165, 74, 0.1), transparent 62%),
+    linear-gradient(180deg, #1a120d, #070504);
+  cursor: default;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.has-mat-walnut .chip-plate {
+  background:
+    radial-gradient(110% 70% at 50% 30%, rgba(240, 165, 74, 0.1), transparent 62%),
+    linear-gradient(rgba(10, 7, 5, 0.82), rgba(7, 5, 4, 0.94)),
+    var(--img-mat-walnut) center / cover;
+}
+
+/* inside the film's own opening slot: the film keeps the clock, the Skip and the stacking */
+.chip-plate--slot {
+  position: absolute;
+  z-index: auto;
+  cursor: inherit;
+}
+
+.chip-plate-stage {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.chip-plate-card {
+  position: absolute;
+  top: 0;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px rgba(28, 21, 18, 0.55),
+    0 40px 90px -30px rgba(0, 0, 0, 0.95);
+}
+
+.has-mat-paper .chip-plate-card {
+  background:
+    linear-gradient(rgba(246, 239, 224, 0.62), rgba(246, 239, 224, 0.62)),
+    var(--img-mat-paper) center / cover;
+}
+
+.chip-plate-card .chip-section {
+  width: 100%;
+  height: 100%;
+}
+
+/* the plate as my desk: this act's floor of the house plan, unrolled on it (plan/Scroll.tsx) */
+.chip-plate-stage--scroll {
+  display: grid;
+  place-items: center;
+}
+
+/* as wide as the screen, and never taller than it is wide: on a phone held upright it is a square across the middle */
+.chip-plate-stage--scroll .plan-scroll {
+  /* the whole sheet is in sight here, margins and all: what is pencilled in a margin must not be cut */
+  --near: 1;
+  --nearest: 1.04;
+  width: 100%;
+  height: 100%;
+  max-height: 100vw;
+  aspect-ratio: auto;
+  background: none;
+}
+
+/* the desk comes slowly nearer while the plate is up */
+.chip-plate-stage--scroll .plan-scroll-inner {
+  animation: chip-plate-near 5s ease-out both;
+}
+
+@keyframes chip-plate-near {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 1.03;
+  }
+}
+
+/* the hotel from the street, before the first plate of a visit: it lifts off the desk */
+.chip-plate-street {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 78%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.lift-dial {
+  display: block;
+  width: min(58vw, clamp(7.5rem, 25vh, 14.5rem));
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-label);
+}
+
+.lift-dial__needle {
+  transform-origin: 140px 132px;
+  transition: transform 200ms cubic-bezier(0.22, 1.12, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip-plate-stage--scroll .plan-scroll-inner {
+    animation: none;
+  }
+
+  .lift-dial__needle {
+    transition: none;
+  }
+}
+
+.chip-plate-foot {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem calc(var(--safe-b) + 1.1rem);
+  text-align: center;
+}
+
+.chip-plate-slate {
+  margin: 0;
+  padding: 0.45rem 1.3rem;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: clamp(0.78rem, 1.5vw, 0.95rem);
+  letter-spacing: 0.18em;
+  color: var(--paper-ink);
+  background: linear-gradient(180deg, #e4c582, #b3883f);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 0 0 1px rgba(28, 21, 18, 0.35),
+    0 10px 18px -10px rgba(0, 0, 0, 0.9);
+}
+
+.has-ui-plaque .chip-plate-slate {
+  padding: 0.2rem 0.35rem 0.16rem;
+  border: solid transparent;
+  border-width: 0.2rem 1.2rem;
+  border-image: var(--img-ui-plaque) 14 80 fill / 0.2rem 1.2rem / 0 stretch;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.7));
+}
+
+/* a phone: the film's Skip is at the bottom there (cutscene.css), so the plate's words stand above it */
+@media (max-aspect-ratio: 4 / 5), (max-width: 40rem) {
+  .chip-plate--slot .chip-plate-foot {
+    padding-bottom: calc(var(--safe-b) + 4.1rem);
+  }
+}
+
+/* the letters still to come hold their place, so the plaque does not grow as it types */
+.chip-plate-rest {
+  visibility: hidden;
+}
+
+.chip-plate-under {
+  margin: 0;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  color: var(--brass);
+}
+
+/* where the film's Skip is, so the hand finds it in the same place */
+.chip-plate-skip {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--safe-t) + 0.6rem);
+  right: clamp(0.9rem, 4vw, 2.4rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--bone);
+  background: rgba(7, 5, 4, 0.55);
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.chip-plate-skip kbd {
+  padding: 0.12em 0.5em;
+  font-family: var(--font-mono);
+  font-size: 0.72em;
+  letter-spacing: 0.05em;
+  color: var(--bone-2);
+  border: 1px solid rgba(242, 233, 218, 0.4);
+  border-radius: 3px;
+}
+
+@media (pointer: fine) {
+  .chip-plate-skip {
+    pointer-events: none;
+    cursor: default;
+  }
+}
+
+@media (pointer: coarse) {
+  .chip-plate-skip {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  .chip-plate-skip kbd {
+    display: none;
+  }
+}
+
+/* ---------- the tiny tower in a film's corner ---------- */
+
+.chip-corner {
+  display: block;
+  width: 2.2rem;
+  height: auto;
+  aspect-ratio: 12.6 / 28.4;
+  rotate: -1.5deg;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+}
+
+@media (max-width: 1099px) {
+  .chip-corner {
+    width: 1.7rem;
+  }
+}

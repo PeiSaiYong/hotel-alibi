@@ -1,0 +1,268 @@
+/* Live replies, voice playback and the player guide. */
+
+/* ---------- the reworded stamp ---------- */
+
+/*
+ * A reply that was held back and written again carries a small rubber stamp
+ * above its paper, in story words. It is scenery: it never lifts, never changes
+ * under the pointer and opens nothing. Its edges are broken where the ink did
+ * not take.
+ */
+.pen-stamp {
+  --pen-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cfilter id='i'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 6.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23i)'/%3E%3C/svg%3E");
+  margin-left: auto;
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.16rem 0.45rem 0.12rem;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.74rem;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  color: #e0a36a;
+  border: 1.5px solid currentColor;
+  border-radius: 3px 6px 2px 5px / 5px 2px 6px 3px;
+  rotate: -3deg;
+  cursor: default;
+  user-select: none;
+  -webkit-mask: var(--pen-ink);
+  mask: var(--pen-ink);
+}
+
+/* ---------- whose words these are ---------- */
+
+/* the head of a reply: the drawn medallion, the assistant's one name, the "AI" mark */
+.pen-who {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+/* the house's notice when the line is cut: a house line across the conversation, not a reply */
+.pen-cut {
+  justify-self: stretch;
+}
+
+.pen-cut__line {
+  padding: 0.6rem 1rem 0.55rem;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--bone);
+  background: rgba(7, 3, 4, 0.88);
+  border: 1px solid rgba(255, 59, 48, 0.55);
+  border-radius: 2px;
+  box-shadow: 0 0 30px -8px rgba(255, 59, 48, 0.4);
+}
+
+.pen-cut__line b {
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--signal);
+}
+
+/* ---------- words come out as it speaks ---------- */
+
+/*
+ * The paper is laid out whole the moment a reply arrives, every word in its
+ * final place and invisible. Words then appear in order, each with a short
+ * fade and no movement, so nothing jumps and nothing reflows. The words are
+ * hidden by opacity alone: a screen reader is given the whole reply once.
+ */
+.pen-hold,
+.pen-speaking .pen-word {
+  opacity: 0;
+}
+
+.pen-speaking .pen-word {
+  animation: pen-word var(--pen-fade, 120ms) linear forwards;
+}
+
+@keyframes pen-word {
+  to {
+    opacity: 1;
+  }
+}
+
+/* "Hear it" again: the sentence whose share of the recording is playing takes a soft brass underline */
+.pen-spoken {
+  text-decoration-line: underline;
+  text-decoration-color: rgba(201, 161, 90, 0.9);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.24em;
+}
+
+/* the reworded stamp waits for the last word, then lands */
+.pen-stamp.is-held {
+  opacity: 0;
+}
+
+.pen-stamp.is-fresh {
+  animation: pen-stamp 0.26s cubic-bezier(0.2, 1.4, 0.3, 1) both;
+}
+
+@keyframes pen-stamp {
+  from {
+    opacity: 0;
+    scale: 1.35;
+  }
+}
+
+/* scrolled up to re-read while it answers: the way back to the newest words */
+.pen-chip {
+  position: absolute;
+  left: 50%;
+  bottom: 0.8rem;
+  z-index: 2;
+  translate: -50% 0;
+  padding: 0.36rem 0.95rem 0.34rem;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  color: #23170a;
+  background: linear-gradient(180deg, #ecd197, #b88a42);
+  border: 1px solid rgba(255, 240, 200, 0.7);
+  border-radius: 999px;
+  box-shadow:
+    0 10px 24px -10px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  animation: pen-chip 0.22s ease-out both;
+}
+
+@keyframes pen-chip {
+  from {
+    opacity: 0;
+    translate: -50% 0.4rem;
+  }
+}
+
+/* The player guide has a stable, upright reading surface beside the desk. */
+.pen-book {
+  display: grid;
+  gap: 0.85rem;
+  color: var(--bone);
+  font: 400 0.94rem/1.45 system-ui, sans-serif;
+}
+
+.pen-book p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.pen-card {
+  background: #24272a;
+  border: 1px solid #505152;
+  border-radius: 4px;
+}
+
+.pen-card summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  list-style: none;
+}
+
+.pen-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.pen-card summary::after {
+  content: "+";
+  font-size: 1.2rem;
+  color: var(--brass-hi);
+}
+
+.pen-card[open] summary::after {
+  content: "−";
+}
+
+.pen-card p {
+  padding: 0 0.75rem 0.75rem;
+}
+
+.pen-card h4,
+.pen-book__head {
+  margin: 0;
+  color: var(--brass-hi);
+  font: 650 0.92rem/1.4 system-ui, sans-serif;
+}
+
+.pen-card h4 {
+  margin: 0 0.75rem 0.3rem;
+}
+
+.pen-book__part {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.pen-trail__clue {
+  padding-inline-start: 0.65rem;
+  border-inline-start: 2px solid #94784b;
+}
+
+.pen-marked {
+  display: grid;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pen-marked__line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  color: inherit;
+}
+
+.pen-marked__line::after {
+  content: "↗";
+  grid-area: 1 / 2 / 3;
+  color: var(--brass-hi);
+}
+
+.pen-marked__stamp {
+  color: var(--brass-hi);
+  font: 700 0.9rem/1.3 var(--font-label);
+  letter-spacing: 0.1em;
+}
+
+.pen-marked__how,
+.pen-book__note {
+  color: var(--bone-2);
+  font-size: 0.87rem;
+}
+
+.pen-book__note {
+  padding-top: 0.75rem;
+  border-top: 1px solid #494a49;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pen-marked__line:hover .pen-marked__how,
+  .pen-card summary:hover b {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pen-stamp.is-fresh,
+  .pen-chip {
+    animation: none;
+  }
+}

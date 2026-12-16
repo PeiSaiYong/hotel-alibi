@@ -1,0 +1,6 @@
+# Optional: vLLM multi-LoRA server hosting Qwen/Qwen3-14B-FP8 + the 5 trained LoRA adapters
+# (sycophant-v2, calm-service-v2, sft-semantic-v2, grpo-semantic-v2, grpo-boss-v3),
+# deployed via infra/modal_vllm_qwen3_14b.py or your own dedicated GPU vLLM endpoint.
+# Leave unset to fall back to Cloudflare Workers AI (when bound) or deterministic demo mode.
+VLLM_BASE_URL=
+VLLM_API_KEY=

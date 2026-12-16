@@ -1,0 +1,557 @@
+/*
+ * The touch rule and the name tags: how anything that can be pressed looks at
+ * rest, lifted, pressed and focused, and the brass tab that names it.
+ * Owner: the stage builder. Class prefix: touch-
+ * Loaded by App.tsx after real.css, first of the new stylesheets.
+ *
+ * Classes for anyone's elements. How a thing looks and answers:
+ *   touch-control  a brass control that is pressed (Sound, Menu, a tab); add touch-switch if it stays on
+ *   touch-object   a loose thing that is picked up or opened (a job, the replies left)
+ *   touch-pad      room between a bare line of words and its rim, without moving anything
+ * Where there is no pointer to hover with, no tag can appear, so a control prints its word:
+ *   touch-cap      the caption inside an icon-only control, under its icon
+ *   touch-word     a control's full-size word, which the caption stands in for there
+ * Where the pointer is a finger, everything that is pressed takes at least 44 px (a touch-control does already):
+ *   touch-reach    a wider pressing area around a small thing, without moving what is drawn
+ *   touch-min      the thing itself grows to 44 px (for one that clips what lies outside it)
+ *   touch-fill     the whole of the card it heads presses it (the card must be positioned and hold no other control)
+ *   touch-row      a row of small things, set one finger's width apart
+ * The ring for the keyboard's place is in stage.css: one ring for the whole play screen.
+ * Raise the lamp (NameTag.tsx draws these, inside the tag layer):
+ *   touch-lamp      the layer; touch-lamp-band the band of light that crosses the screen once
+ *   touch-lit       the light laid over one control, with its glint; touch-lit-tag its name
+ * The cursor: the white glove over every object (art 2.6).
+ */
+
+/* ---------- the name tag ---------- */
+
+/* The layer has no size of its own, so it can never lie over anything; its parts place themselves on the screen. */
+.touch-tags {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 300;
+  pointer-events: none;
+}
+
+.touch-tag,
+.touch-lit-tag {
+  position: fixed;
+  left: 0;
+  top: 0;
+  max-width: calc(100vw - 16px);
+  padding: 0.2rem 0.55rem;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #2a1c08;
+  background: linear-gradient(180deg, #ecd398, #b78f48 55%, #8a6a30);
+  border-radius: 2px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* the notch, pointing at the tag's owner */
+.touch-tag::after,
+.touch-lit-tag::after {
+  content: "";
+  position: absolute;
+  left: var(--touch-notch, 50%);
+  width: 10px;
+  height: 5px;
+  margin-left: -5px;
+}
+
+.touch-tag--below::after {
+  bottom: 100%;
+  background: #ecd398;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.touch-tag--above::after {
+  top: 100%;
+  background: #8a6a30;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* It is there at once: a short fade and a small rise. From one control to its neighbour it swaps with no fade. */
+.touch-tag.is-in {
+  animation: touch-tag-in 120ms var(--ease-out) both;
+}
+
+.touch-tag.is-on {
+  opacity: 1;
+}
+
+.touch-tag.is-out {
+  animation: touch-tag-out 80ms linear both;
+}
+
+@keyframes touch-tag-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes touch-tag-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes touch-tag-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* A control that is new to the player: a band of lamp light crosses it once. */
+.touch-sweep {
+  position: fixed;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.touch-sweep::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 243, 207, 0.6) 50%, transparent);
+  transform: translateX(-130%) skewX(-12deg);
+}
+
+.touch-sweep.is-on {
+  opacity: 1;
+}
+
+.touch-sweep.is-on::before {
+  animation: touch-sweep 600ms ease-in-out both;
+}
+
+@keyframes touch-sweep {
+  to {
+    transform: translateX(360%) skewX(-12deg);
+  }
+}
+
+@keyframes touch-glow {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+}
+
+/* ---------- raise the lamp (art 2.9): every control in sight lights and says its name ---------- */
+
+.touch-lamp {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  transition: opacity 200ms linear;
+}
+
+.touch-lamp.is-down {
+  opacity: 0;
+}
+
+/* the band of lamp light, once across the screen, left to right, in 1.2 s */
+.touch-lamp-band {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.touch-lamp-band::before {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 30vw;
+  background: linear-gradient(100deg, transparent, rgba(255, 228, 172, 0.18) 50%, transparent);
+  transform: translateX(-30vw) skewX(-12deg);
+  animation: touch-lamp-band 1200ms linear both;
+}
+
+@keyframes touch-lamp-band {
+  to {
+    transform: translateX(100vw) skewX(-12deg);
+  }
+}
+
+/* the light on one control: the rim the lift wears, brighter as the band passes; its glint at the corner */
+.touch-lit {
+  position: fixed;
+  border-radius: 4px;
+  background: rgba(240, 165, 74, 0.08);
+  box-shadow:
+    0 0 0 1.5px rgba(240, 165, 74, 0.7),
+    0 0 14px rgba(240, 165, 74, 0.35);
+  animation: touch-lit-in 480ms var(--ease-out) var(--touch-at, 0ms) both;
+}
+
+.touch-lit::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff3cf' d='M12 0C12.6 8 16 11.4 24 12C16 12.6 12.6 16 12 24C11.4 16 8 12.6 0 12C8 11.4 11.4 8 12 0Z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  filter: drop-shadow(0 0 4px var(--candle));
+  animation: touch-glint 1200ms ease-in-out var(--touch-at, 0ms) both;
+}
+
+.touch-lit-tag {
+  animation: touch-tag-in 120ms var(--ease-out) var(--touch-at, 0ms) both;
+}
+
+/* on a narrow screen the names are smaller, so more of them find room beside their controls */
+@media (max-width: 720px) {
+  .touch-lit-tag {
+    padding: 0.14rem 0.42rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+@keyframes touch-lit-in {
+  from {
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+    box-shadow:
+      0 0 0 1.5px rgba(255, 214, 150, 0.95),
+      0 0 24px rgba(240, 165, 74, 0.6);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* the glint: one twinkle as the band passes (2.3's numbers), then it rests */
+@keyframes touch-glint {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(45deg);
+  }
+  100% {
+    opacity: 0.55;
+    transform: scale(0.7) rotate(90deg);
+  }
+}
+
+/* ---------- a control: brass, pressed ---------- */
+
+.touch-control {
+  border-color: rgba(201, 161, 90, 0.5);
+  transition:
+    transform 120ms var(--ease-out),
+    border-color 120ms var(--ease-out),
+    background-color 120ms var(--ease-out),
+    color 120ms var(--ease-out),
+    opacity 120ms var(--ease-out);
+}
+
+/* a switch that is on is a filled plate */
+.touch-switch[aria-pressed="true"] {
+  color: #2a1c08;
+  background: linear-gradient(180deg, #ecd398, #b78f48 55%, #8a6a30);
+  border-color: #8a6a30;
+}
+
+@media (hover: hover) {
+  .touch-control:hover:not(:disabled) {
+    border-color: #f1d79b;
+    transform: translateY(-1px);
+  }
+
+  .touch-control:hover:not(:disabled, [aria-pressed="true"]) {
+    color: var(--bone);
+    background-color: rgba(201, 161, 90, 0.12);
+  }
+}
+
+.touch-control:focus-visible {
+  border-color: #f1d79b;
+  transform: translateY(-1px);
+}
+
+.touch-control:focus-visible:not([aria-pressed="true"]) {
+  color: var(--bone);
+  background-color: rgba(201, 161, 90, 0.12);
+}
+
+.touch-control:active:not(:disabled) {
+  transform: translateY(1px);
+  transition-duration: 90ms;
+}
+
+.touch-control:active:not(:disabled, [aria-pressed="true"]) {
+  background-color: rgba(201, 161, 90, 0.2);
+}
+
+/* a control from outside the story: steel. It brightens; it never lifts and never turns amber. */
+.touch-steel {
+  transition:
+    border-color 120ms var(--ease-out),
+    background-color 120ms var(--ease-out),
+    color 120ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .touch-steel:hover:not(:disabled) {
+    color: #eef3f6;
+    border-color: #c3ced5;
+    background-color: var(--steel-3);
+  }
+}
+
+.touch-steel:focus-visible {
+  color: #eef3f6;
+  border-color: #c3ced5;
+  background-color: var(--steel-3);
+}
+
+.touch-steel:active:not(:disabled) {
+  background-color: var(--steel-2);
+}
+
+/* not available: dull and flat, and its tag says why */
+.touch-control:disabled,
+.touch-object:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ---------- an object: it lifts toward the lamp ---------- */
+
+.touch-object {
+  transition:
+    transform 240ms var(--ease-out),
+    box-shadow 240ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .touch-object:hover:not(:disabled) {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow:
+      0 0 0 1.5px rgba(240, 165, 74, 0.7),
+      0 0 14px rgba(240, 165, 74, 0.35),
+      0 14px 26px rgba(0, 0, 0, 0.55);
+    transition-duration: 160ms;
+  }
+}
+
+/* the keyboard's place: the lift, and the one ring with its dark gap (stage.css draws the ring itself) */
+.touch-object:focus-visible {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow:
+    0 0 0 3px var(--ink-0),
+    0 14px 26px rgba(0, 0, 0, 0.55);
+  transition-duration: 160ms;
+}
+
+.touch-object:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  transition-duration: 90ms;
+}
+
+/*
+ * The cursor over an object: a small white glove, the site's own picture, with the standard hand behind it.
+ */
+.touch-object:not(:disabled),
+button.prop-chit {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M11 3.5a2 2 0 0 1 4 0V12a1.8 1.8 0 0 1 3.6.6a1.8 1.8 0 0 1 3.6.6a1.6 1.6 0 0 1 3.2.8V20c0 3-1.6 5-4.4 5.6H12.6c-1.2-.4-2-1.2-2.8-2.2L5.4 17.6a1.9 1.9 0 0 1 2.9-2.4L11 18z' fill='%23fbf6ea' stroke='%231c1512' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M15 12v4.6M18.6 12.6v4.2M22.2 13.2v4' stroke='%231c1512' stroke-width='1' stroke-linecap='round'/%3E%3Crect x='11.6' y='25' width='10.2' height='4.6' rx='1' fill='%23e9dcc0' stroke='%231c1512' stroke-width='1.3'/%3E%3C/svg%3E")
+      13 2,
+    pointer;
+}
+
+/* an object that is only a line of words: its rim stands off the letters, and nothing around it moves */
+.touch-pad {
+  padding: 0.25rem 0.5rem;
+  margin: -0.25rem -0.5rem;
+  border-radius: 2px;
+}
+
+/* ---------- where the pointer is a finger ---------- */
+
+/* a caption is printed only where no tag can appear */
+.touch-cap {
+  display: none;
+}
+
+@media (hover: none) {
+  .touch-cap {
+    display: block;
+    font-family: var(--font-label);
+    font-weight: 600;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    margin-right: -0.12em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .touch-word {
+    display: none;
+  }
+
+  /* the icon, and its caption under it */
+  :has(> .touch-cap) {
+    flex-direction: column;
+    align-content: center;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .iconbtn:has(> .touch-cap) {
+    font-size: 1.05rem;
+  }
+
+  /* the lift shows while the finger is down; the dip is the release */
+  .touch-object:active:not(:disabled) {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow:
+      0 0 0 1.5px rgba(240, 165, 74, 0.7),
+      0 0 14px rgba(240, 165, 74, 0.35),
+      0 14px 26px rgba(0, 0, 0, 0.55);
+  }
+}
+
+@media (pointer: coarse) {
+  .touch-control {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* 48 px: 44, and a margin for a neighbour that laps over its edge or a thing that sits on a half pixel */
+  .touch-min {
+    min-width: 48px;
+    min-height: 48px;
+  }
+
+  /* a pressing area of 48 px, without moving what is drawn; it lies over the edge of whatever comes next */
+  .touch-reach {
+    position: relative;
+    z-index: 1;
+  }
+
+  .touch-reach::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 48px);
+    height: max(100%, 48px);
+    transform: translate(-50%, -50%);
+  }
+
+  /* laid over the card, and over whatever else the card holds */
+  .touch-fill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  /* the card is the pressing area, so its heading stays where it is: a thing that moves would take the area with it */
+  .touch-object.touch-fill:hover:not(:disabled),
+  .touch-object.touch-fill:focus-visible,
+  .touch-object.touch-fill:active:not(:disabled) {
+    transform: none;
+  }
+
+  .touch-row {
+    gap: 0;
+  }
+
+  .touch-row > * {
+    min-width: 44px;
+  }
+}
+
+/* ---------- with "reduce motion" on: the rim and the shadow, and nothing moves ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .touch-tag.is-in {
+    animation-name: touch-tag-fade;
+  }
+
+  .touch-sweep.is-on {
+    background: rgba(255, 243, 207, 0.22);
+    animation: touch-glow 600ms linear both;
+  }
+
+  .touch-sweep.is-on::before {
+    animation: none;
+  }
+
+  /* the lamp brightens every control together, with no band; the glints stand still */
+  .touch-lit,
+  .touch-lit-tag {
+    animation: touch-tag-fade 160ms linear both;
+  }
+
+  .touch-lit::after {
+    animation: none;
+    opacity: 0.8;
+  }
+
+  .touch-control,
+  .touch-steel,
+  .touch-object {
+    transition: none;
+  }
+
+  .touch-control:hover:not(:disabled),
+  .touch-control:focus-visible,
+  .touch-control:active:not(:disabled),
+  .touch-object:hover:not(:disabled),
+  .touch-object:focus-visible,
+  .touch-object:active:not(:disabled) {
+    transform: none;
+  }
+}

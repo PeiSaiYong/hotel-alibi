@@ -1,0 +1,29 @@
+{
+  "name": "sex-lies-calendar-invites",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "vite build",
+    "cf-typegen": "wrangler types",
+    "deploy": "npm run build && env -u CLOUDFLARE_API_TOKEN npx wrangler deploy"
+  },
+  "dependencies": {
+    "motion": "^15.0.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vitest": "^3.1.1",
+    "wrangler": "^4.6.0"
+  }
+}

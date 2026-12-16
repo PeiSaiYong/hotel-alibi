@@ -1,0 +1,536 @@
+/*
+ * The full plan of the hotel: the cross-section, the levels, the earned marks.
+ * Owner: the plan builder. Class prefix: plan-
+ * Loaded by the plan screen (src/web/plan/PlanScreen.tsx), so it is fetched with that screen and not before.
+ *
+ * The drawing's own lettering is in planchip.css (chip-), which the plan, the
+ * chip beside the call and the plate before each film share.
+ */
+
+.plan-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
+  color: var(--bone);
+  background:
+    radial-gradient(110% 70% at 35% 15%, rgba(240, 165, 74, 0.12), transparent 62%),
+    linear-gradient(180deg, #1a120d, #0c0907);
+  outline: none;
+}
+
+.has-mat-walnut .plan-screen {
+  background:
+    radial-gradient(110% 70% at 35% 15%, rgba(240, 165, 74, 0.12), transparent 62%),
+    linear-gradient(rgba(10, 7, 5, 0.8), rgba(10, 7, 5, 0.9)),
+    var(--img-mat-walnut) center / cover;
+}
+
+/* ---------- the head ---------- */
+
+.plan-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.4rem;
+  padding: 0.45rem clamp(0.9rem, 3vw, 1.8rem);
+}
+
+.plan-title {
+  margin: 0;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.32em;
+  color: var(--brass);
+}
+
+.plan-head__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.plan-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.75rem;
+  padding: 0 0.95rem;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--bone);
+  background: none;
+  border: 1px solid rgba(242, 233, 218, 0.38);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .plan-exit:hover {
+    border-color: var(--brass);
+  }
+}
+
+.plan-close {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+/* ---------- the drawing, framed ---------- */
+
+.plan-body {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 0 clamp(0.75rem, 3vw, 1.8rem) 1.5rem;
+}
+
+.plan-figure {
+  margin: 0;
+  width: 100%;
+  max-width: 34rem;
+  transform-origin: center;
+}
+
+.plan-card {
+  position: relative;
+  padding: clamp(0.4rem, 1.4vw, 0.8rem);
+  border: clamp(0.5rem, 1.5vw, 0.85rem) solid transparent;
+  background:
+    linear-gradient(var(--paper), var(--paper)) padding-box,
+    linear-gradient(135deg, #5c3b25, #2b1a10) border-box;
+  box-shadow: 0 26px 60px -22px rgba(0, 0, 0, 0.85);
+}
+
+.has-mat-paper .plan-card {
+  background:
+    linear-gradient(rgba(239, 230, 210, 0.65), rgba(239, 230, 210, 0.65)) padding-box,
+    var(--img-mat-paper) center / cover padding-box,
+    linear-gradient(135deg, #5c3b25, #2b1a10) border-box;
+}
+
+.has-mat-paper.has-mat-walnut .plan-card {
+  background:
+    linear-gradient(rgba(239, 230, 210, 0.65), rgba(239, 230, 210, 0.65)) padding-box,
+    var(--img-mat-paper) center / cover padding-box,
+    var(--img-mat-walnut) center / cover border-box;
+}
+
+/* the brass inner edge of the frame */
+.plan-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset 0 0 0 2px var(--brass),
+    inset 0 0 0 3px rgba(28, 21, 18, 0.35),
+    inset 0 0 28px rgba(28, 21, 18, 0.18);
+  pointer-events: none;
+}
+
+.plan-drawing {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 66 / 92;
+}
+
+.plan-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding-top: 0.8rem;
+}
+
+.plan-rail {
+  margin: 0;
+  padding-top: 0.35rem;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: var(--bone);
+}
+
+.plan-slate {
+  display: grid;
+  justify-items: end;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+.plan-plaque {
+  margin: 0;
+  padding: 0.38rem 1.1rem;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  color: var(--paper-ink);
+  background: linear-gradient(180deg, #e4c582, #b3883f);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 0 0 1px rgba(28, 21, 18, 0.35),
+    0 8px 14px -8px rgba(0, 0, 0, 0.8);
+}
+
+.has-ui-plaque .plan-plaque {
+  padding: 0.16rem 0.3rem 0.12rem;
+  border: solid transparent;
+  border-width: 0.18rem 1.1rem;
+  border-image: var(--img-ui-plaque) 14 80 fill / 0.18rem 1.1rem / 0 stretch;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.7));
+}
+
+.plan-under {
+  margin: 0;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: rgba(242, 233, 218, 0.8);
+}
+
+/* ---------- TONIGHT'S CALLS ---------- */
+
+.plan-calls {
+  width: 100%;
+  max-width: 34rem;
+}
+
+.plan-calls-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.28em;
+  color: var(--brass);
+}
+
+.plan-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(242, 233, 218, 0.16);
+}
+
+.plan-call {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.6rem 0.45rem 0.75rem;
+  border-bottom: 1px solid rgba(242, 233, 218, 0.16);
+  border-left: 3px solid transparent;
+  transition: background-color 0.2s;
+}
+
+.plan-call.is-current {
+  background: rgba(240, 165, 74, 0.1);
+  border-left-color: #c8352f;
+}
+
+.plan-call.is-next {
+  border-left-color: var(--brass);
+}
+
+@media (hover: hover) {
+  .plan-call:hover {
+    background: rgba(242, 233, 218, 0.06);
+  }
+
+  .plan-call.is-current:hover {
+    background: rgba(240, 165, 74, 0.14);
+  }
+}
+
+.plan-call-words {
+  min-width: 0;
+}
+
+.plan-call-words p {
+  margin: 0;
+}
+
+.plan-call-slate {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--bone);
+}
+
+.plan-call.is-next .plan-call-slate {
+  color: var(--brass);
+}
+
+.plan-call-later {
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(242, 233, 218, 0.62);
+}
+
+.plan-call-title {
+  margin-top: 0.1rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.2;
+  color: var(--bone);
+}
+
+.plan-call-live {
+  margin-top: 0.15rem;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--candle);
+}
+
+.plan-call-stamp {
+  display: inline-block;
+  margin-top: 0.3rem;
+  padding: 0.05rem 0.4rem;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: #e0675f;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  transform: rotate(-3deg);
+}
+
+/* WRITE IT IN: Act 4 won, the second stamp beside the first */
+.plan-call-words .plan-call-stamp--ledger {
+  margin-left: 0.5rem;
+  transform: rotate(2deg);
+}
+
+.plan-call-clue {
+  margin-top: 0.3rem;
+  font-family: var(--font-hand);
+  font-size: 1.08rem;
+  line-height: 1.2;
+  color: #f0a59a;
+}
+
+.plan-call-locked {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: rgba(242, 233, 218, 0.6);
+}
+
+.plan-take {
+  min-height: 2.75rem;
+  padding: 0 0.95rem;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--paper-ink);
+  background: linear-gradient(180deg, #e4c582, #c29350);
+  border: 1px solid rgba(28, 21, 18, 0.45);
+  border-radius: 2px;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease-out),
+    box-shadow 0.2s;
+}
+
+.plan-take--quiet {
+  color: var(--bone);
+  background: none;
+  border-color: rgba(242, 233, 218, 0.38);
+}
+
+@media (hover: hover) {
+  .plan-take:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px -10px rgba(240, 165, 74, 0.9);
+  }
+}
+
+.plan-take:active {
+  transform: translateY(1px);
+}
+
+.plan-confirm {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.6rem;
+}
+
+.plan-confirm p {
+  flex: 1 1 100%;
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 0.92rem;
+  color: var(--bone);
+}
+
+/* ---------- a wide screen: the drawing and the calls side by side ---------- */
+
+@media (min-width: 900px) {
+  .plan-screen {
+    overflow: hidden;
+  }
+
+  .plan-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  }
+
+  .plan-figure {
+    width: auto;
+    max-width: none;
+    flex: none;
+  }
+
+  .plan-drawing {
+    width: auto;
+    height: min(calc(100dvh - 13rem), 58rem);
+  }
+
+  .plan-calls {
+    width: min(25rem, 34vw);
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
+    padding-right: 0.25rem;
+  }
+}
+
+/* ---------- the screen, when the parchment is on it (the parchment itself: planscroll.css) ---------- */
+
+.plan-screen--scroll .plan-body {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.plan-figure--scroll {
+  max-width: none;
+}
+
+.plan-figure--scroll .plan-foot {
+  align-items: center;
+  padding: 0.8rem clamp(0.75rem, 3vw, 1.8rem) 0;
+}
+
+.plan-screen--scroll .plan-calls {
+  box-sizing: border-box;
+  padding: 0 clamp(0.75rem, 3vw, 1.8rem);
+}
+
+@media (min-width: 900px) {
+  /*
+   * The parchment takes the whole screen but one column on the right. That
+   * column holds the lift's buttons and the slate, and under them the calls.
+   * The figure itself makes no box here, so its picture and its caption can
+   * each take their own place.
+   */
+  .plan-screen--scroll {
+    --plan-calls: min(21rem, 29vw);
+  }
+
+  .plan-screen--scroll .plan-head {
+    position: absolute;
+    top: var(--safe-t);
+    left: var(--safe-l);
+    right: var(--safe-r);
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .plan-screen--scroll .plan-head > * {
+    pointer-events: auto;
+  }
+
+  .plan-screen--scroll .plan-title {
+    padding: 0.3rem 0.65rem;
+    background: rgba(12, 9, 7, 0.82);
+    border-radius: 2px;
+  }
+
+  .plan-screen--scroll .plan-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--plan-calls);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    background: linear-gradient(90deg, transparent calc(100% - var(--plan-calls)), rgba(16, 10, 7, 0.97) calc(100% - var(--plan-calls)));
+  }
+
+  .plan-figure--scroll {
+    display: contents;
+  }
+
+  .plan-figure--scroll .plan-scroll {
+    --near: 1.09;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: auto;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .plan-figure--scroll .plan-foot {
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 4.4rem 1.1rem 1.1rem;
+    box-shadow: -18px 0 30px -18px rgba(0, 0, 0, 0.9);
+  }
+
+  .plan-figure--scroll .plan-slate {
+    justify-items: start;
+    margin-left: 0;
+  }
+
+  .plan-figure--scroll .plan-plaque {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .plan-screen--scroll .plan-calls {
+    grid-column: 2;
+    grid-row: 2;
+    width: auto;
+    max-height: none;
+    padding: 0 1.1rem 1.2rem;
+  }
+}

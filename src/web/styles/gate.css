@@ -1,0 +1,608 @@
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  --door: clamp(1.6rem, calc(13vw - 1.4rem), 13rem);
+  padding: calc(1.5rem + var(--safe-t)) calc(var(--door) + 1rem) calc(1.5rem + var(--safe-b));
+  outline: none;
+}
+
+/* ---------- the doorway: the street entrance behind the gate ----------
+   Static markup in index.html, so it is on screen before the app has loaded. */
+
+.doorway {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: none;
+  overflow: hidden;
+  background: var(--ink-0);
+  pointer-events: none;
+}
+
+.at-door .doorway {
+  display: block;
+}
+
+.doorway__far {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transition:
+    transform 1.3s cubic-bezier(0.7, 0, 0.2, 1),
+    filter 1.3s;
+}
+
+/* the picture leans against the pointer; the rope in front leans with it */
+.doorway__far picture {
+  position: absolute;
+  inset: -3%;
+  display: block;
+  transform: translate(calc(var(--gx, 0) * -12px), calc(var(--gy, 0) * -6px));
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.doorway__far img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.86;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+
+.doorway__far::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(58% 48% at 50% 50%, rgba(7, 3, 4, 0.8) 0%, rgba(7, 3, 4, 0.74) 45%, rgba(7, 3, 4, 0.34) 100%),
+    linear-gradient(180deg, rgba(7, 3, 4, 0.5), rgba(7, 3, 4, 0.08) 32%, rgba(7, 3, 4, 0.7));
+}
+
+.doorway__glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(42% 30% at 50% 0%, rgba(240, 165, 74, 0.5), transparent 70%),
+    radial-gradient(60% 40% at 50% 100%, rgba(122, 24, 38, 0.55), transparent 70%);
+  mix-blend-mode: screen;
+  animation: breathe 5s ease-in-out infinite;
+}
+
+.doorway__near {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transition:
+    transform 1.1s cubic-bezier(0.7, 0, 0.2, 1),
+    opacity 0.8s;
+}
+
+.doorway__near img {
+  position: absolute;
+  left: 50%;
+  bottom: -2%;
+  width: max(100%, 177.78vh);
+  height: auto;
+  translate: -50% 0;
+  transform: translate(calc(var(--gx, 0) * 26px), calc(var(--gy, 0) * 10px));
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  filter: brightness(0.9) drop-shadow(0 18px 20px rgba(0, 0, 0, 0.8));
+}
+
+.doorway--opening .doorway__far {
+  transform: scale(1.5);
+  filter: brightness(1.7) blur(3px);
+}
+
+.doorway--opening .doorway__near {
+  transform: translateY(40%) scale(1.5);
+  opacity: 0;
+}
+
+/* what the page says while the app is still on its way, and when scripts are off */
+.doorway__wait {
+  position: fixed;
+  inset: auto 0 calc(2.2rem + var(--safe-b));
+  z-index: 1;
+  margin: 0;
+  padding: 0 1.5rem;
+  text-align: center;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--bone-2);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+.doorway__wait--late,
+.doorway__wait--off {
+  letter-spacing: 0.08em;
+  text-transform: none;
+  font-size: 1.05rem;
+  color: var(--bone);
+}
+
+/* the app replaces this the moment it starts, so it is only ever seen when something is wrong */
+.doorway__wait--late {
+  inset: auto 0 calc(4.6rem + var(--safe-b));
+  opacity: 0;
+  animation: doorway-late 0.6s linear 12s forwards;
+  /* stays late for people who have asked for reduced motion, where every other delay is removed */
+  animation-delay: 12s !important;
+}
+
+@keyframes doorway-late {
+  to {
+    opacity: 1;
+  }
+}
+
+.doorway__wait--off {
+  inset: 40% 0 auto;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doorway__far picture,
+  .doorway__far img,
+  .doorway__near img {
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.04) translate3d(-1%, 0, 0);
+  }
+  to {
+    transform: scale(1.14) translate3d(1.5%, -1.5%, 0);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.72;
+  }
+}
+
+.gate__doors {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gate__beam {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  background:
+    radial-gradient(50% 62% at 50% 46%, rgba(255, 226, 170, 0.95), rgba(240, 165, 74, 0.5) 42%, transparent 72%),
+    linear-gradient(90deg, transparent 20%, rgba(255, 214, 150, 0.35) 50%, transparent 80%);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+.gate__door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--door);
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 22%, transparent 70%, rgba(0, 0, 0, 0.7)),
+    repeating-linear-gradient(
+      90deg,
+      #1d060a 0,
+      #5a1320 1.1rem,
+      #7a1826 1.6rem,
+      #3a0b13 2.6rem,
+      #1d060a 3.4rem
+    );
+  box-shadow: 0 0 60px 20px rgba(0, 0, 0, 0.75);
+}
+
+.gate__door--left {
+  left: 0;
+  border-right: 3px solid var(--brass);
+}
+
+.gate__door--right {
+  right: 0;
+  border-left: 3px solid var(--brass);
+}
+
+.gate__card {
+  position: relative;
+  width: min(40rem, 100%);
+  text-align: center;
+  transition:
+    opacity 0.55s var(--ease-out),
+    transform 0.55s var(--ease-out),
+    filter 0.55s var(--ease-out);
+}
+
+/* ---------- how the gate moves ----------
+   Plain CSS, so the home page needs no animation library to appear. */
+
+.gate--opening .gate__card {
+  opacity: 0;
+  transform: scale(1.06);
+  filter: blur(8px);
+}
+
+.gate__door {
+  transition: transform 1.15s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.gate--opening .gate__door--left {
+  transform: translateX(-102%);
+}
+
+.gate--opening .gate__door--right {
+  transform: translateX(102%);
+}
+
+.gate--opening .gate__beam {
+  animation: gate-beam 1.35s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+@keyframes gate-beam {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  30% {
+    transform: scaleX(0.16);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1.2);
+    opacity: 0;
+  }
+}
+
+.gate__card .slate {
+  animation: gate-fade 0.8s linear 0.1s both;
+}
+
+/* each letter of the title stands up in turn: --d is its line's delay, --i its place in the line */
+.gate__char {
+  animation: gate-letter 0.9s var(--ease-out) both;
+  animation-delay: calc(var(--d, 0s) + var(--i, 0) * 35ms);
+}
+
+.gate__emblem {
+  animation: gate-seal 0.45s var(--ease-slam) 1.25s both;
+}
+
+.gate__copy {
+  animation: gate-rise 0.9s var(--ease-out) 1.3s both;
+}
+
+@keyframes gate-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes gate-letter {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em) rotateX(-70deg);
+  }
+}
+
+@keyframes gate-seal {
+  from {
+    opacity: 0;
+    transform: scale(2.2) rotate(-18deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes gate-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.gate__card .slate {
+  justify-content: center;
+  flex-wrap: wrap;
+  color: var(--bone-2);
+}
+
+.gate:not(.gate--verified) .gate__card .slate {
+  padding-inline: 5rem;
+}
+
+.gate__emblem {
+  position: absolute;
+  top: -1.1rem;
+  right: -0.6rem;
+  width: 4.6rem;
+  height: 4.6rem;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  color: var(--bone);
+  background: radial-gradient(circle at 35% 30%, #c2261f, #7d0f12 70%);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, 0.16),
+    inset 0 0 0 4px rgba(0, 0, 0, 0.25),
+    0 10px 24px rgba(0, 0, 0, 0.6);
+}
+
+.gate__emblem span {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.9rem;
+  line-height: 0.9;
+}
+
+.gate__emblem small {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.56rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.gate__title {
+  margin: 1.4rem 0 1.5rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 0.92;
+  perspective: 800px;
+  text-shadow: 0 6px 40px rgba(0, 0, 0, 0.8);
+}
+
+.gate__line {
+  display: block;
+  white-space: nowrap;
+}
+
+.gate__line:first-child {
+  font-size: clamp(2.65rem, 9.5vw, 5.75rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.gate__line + .gate__line {
+  margin-top: 0.18em;
+  font-size: clamp(1.55rem, 7.2vw, 3.4rem);
+  color: var(--candle);
+}
+
+.gate__char {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+
+.gate__copy {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.gate__premise {
+  font-size: clamp(1.05rem, 2.6vw, 1.2rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+}
+
+.gate__premise--voice {
+  font-style: italic;
+  color: var(--bone-2);
+}
+
+.gate__fine {
+  margin-inline: auto;
+  max-width: 34rem;
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+  color: var(--bone-3);
+  text-wrap: pretty;
+}
+
+.gate__actions {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.gate__actions .btn--lg {
+  width: min(30rem, 100%);
+  letter-spacing: 0.1em;
+  text-wrap: balance;
+}
+
+/* the smaller doors beside the big one: the leaderboard, and starting the night over */
+.gate__more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.gate__more .btn--tiny {
+  min-height: 2.5rem;
+  padding-inline: 1.1rem;
+  border-color: rgba(201, 161, 90, 0.5);
+  color: var(--bone-2);
+}
+
+.gate__more .btn--tiny:hover:not(:disabled),
+.gate__more .btn--tiny:focus-visible {
+  border-color: var(--brass);
+  color: var(--bone);
+}
+
+.gate__wipe {
+  margin: 0.5rem auto 0;
+  max-width: 30rem;
+  padding: 0.85rem 1rem 0.9rem;
+  background: rgba(7, 3, 4, 0.55);
+  border: 1px solid rgba(201, 161, 90, 0.35);
+  border-radius: 4px;
+}
+
+.gate__wipe p {
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--bone);
+  text-wrap: pretty;
+}
+
+/* ---------- photographed materials: velvet curtains and a wax seal ----------
+   These live here, not with the other materials in real.css, because the home
+   page is on screen before the game's own stylesheet has been fetched. */
+
+.has-ui-curtain-l .gate {
+  --door: clamp(1.6rem, calc(17vw - 2.2rem), 17rem);
+}
+
+.has-ui-curtain-l .gate__door {
+  border: 0;
+  box-shadow: none;
+}
+
+.has-ui-curtain-l .gate__door--left {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 20%, transparent 68%, rgba(0, 0, 0, 0.75)),
+    var(--img-ui-curtain-l) right center / auto 100% no-repeat;
+  filter: drop-shadow(14px 0 26px rgba(0, 0, 0, 0.85));
+}
+
+.has-ui-curtain-r .gate__door--right {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 20%, transparent 68%, rgba(0, 0, 0, 0.75)),
+    var(--img-ui-curtain-r) left center / auto 100% no-repeat;
+  filter: drop-shadow(-14px 0 26px rgba(0, 0, 0, 0.85));
+}
+
+.has-ui-seal .gate__emblem {
+  width: 5.2rem;
+  height: 5.2rem;
+  background: var(--img-ui-seal) center / contain no-repeat;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.7));
+}
+
+@media (max-width: 520px) {
+  .gate:not(.gate--verified) .gate__card .slate {
+    padding-inline: 3.6rem;
+  }
+
+  /* the seal moves up beside the masthead, clear of the title and whole on the screen */
+  .gate__emblem,
+  .has-ui-seal .gate__emblem {
+    top: -1.35rem;
+    right: -0.8rem;
+    width: 4.1rem;
+    height: 4.1rem;
+  }
+}
+
+/* ---------- the sound switch, under the two answers ---------- */
+
+.gate__sound {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem 0.8rem;
+  margin-top: 0.75rem;
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  color: var(--bone-3);
+}
+
+/* ---------- a phone shows the whole page at once ----------
+   On a 390 x 844 screen the page ran 100px past the fold and took the sound
+   switch with it. The words keep their size; the air between the parts is let out. */
+
+@media (max-width: 520px) {
+  .gate {
+    padding-bottom: calc(1rem + var(--safe-b));
+  }
+
+  .gate__title {
+    margin: 1.2rem 0 0.8rem;
+  }
+
+  .gate__copy {
+    gap: 0.6rem;
+  }
+
+  .gate__premise {
+    line-height: 1.4;
+  }
+
+  .gate__fine {
+    line-height: 1.35;
+  }
+
+  .gate__actions,
+  .gate__more,
+  .gate__sound {
+    margin-top: 0;
+  }
+}
+
+/* Returning players can act as soon as the front doors appear. */
+.gate--verified .gate__copy,
+.gate--verified .gate__card .slate,
+.gate--verified .gate__char {
+  animation: none;
+}
+
+.gate__save-note {
+  color: var(--bone-2);
+  font-size: 1rem;
+  line-height: 1.35;
+  text-shadow: 0 1px 4px var(--ink-0);
+}
+
+@media (max-width: 520px) {
+  .gate--verified .gate__more {
+    gap: 0.4rem;
+  }
+
+  .gate--verified .gate__more .btn--tiny {
+    padding-inline: 0.6rem;
+    letter-spacing: 0.08em;
+    min-height: 2.75rem;
+  }
+
+  .gate__actions .btn--lg {
+    padding-inline: 0.85rem;
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+}

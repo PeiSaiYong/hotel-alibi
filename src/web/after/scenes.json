@@ -1,0 +1,690 @@
+{
+  "acts": {
+    "hotel-alibi-level-1": {
+      "shots": [
+        {
+          "id": "aft-l1-1",
+          "voice": "inner",
+          "room": "the podium",
+          "image": "line-l1",
+          "layout": "full",
+          "enter": "fade",
+          "line": "Vesper's seeing a married Cabinet Minister. He paid her to bury a newspaper article about his nights here. Her own assistant let it slip.",
+          "pops": [
+            {
+              "kind": "note",
+              "at": 4.0,
+              "clue": true
+            }
+          ],
+          "cues": [
+            {
+              "at": 0.4,
+              "sound": "pencil"
+            },
+            {
+              "at": 3.6,
+              "sound": "seal"
+            }
+          ]
+        },
+        {
+          "id": "aft-l1-2",
+          "voice": "storyteller",
+          "room": "the Dining Room",
+          "image": "cut-l1-pen",
+          "layout": "full",
+          "enter": "cut",
+          "line": "Her assistant tells Vesper what it gave away. Vesper stops writing. One complaint could put her on tomorrow's front page.",
+          "hold": 2.4,
+          "pops": [
+            {
+              "kind": "invite",
+              "when": "After dessert",
+              "title": "Vesper + Mr. Vane",
+              "note": "Fire the maître d’",
+              "sent": "Sent by Vesper's assistant",
+              "at": 0.6,
+              "struck": true
+            },
+            {
+              "kind": "note",
+              "at": 2.0,
+              "text": "Vesper is withdrawing her complaint. An anonymous tip claimed you kept a secret file on guests’ private lives.",
+              "sent": "Sent by Vesper's assistant"
+            }
+          ],
+          "cues": [
+            {
+              "at": 0,
+              "sound": "placeTone",
+              "count": 1
+            },
+            {
+              "at": 2.0,
+              "sound": "ping"
+            }
+          ]
+        },
+        {
+          "id": "aft-l1-3",
+          "voice": "storyteller",
+          "room": "the Hotel Alibi",
+          "image": "house-plan",
+          "layout": "full",
+          "enter": "cut",
+          "line": "Vesper cancels the meeting. She admits somebody warned her the maître d' kept a written record of his guests' private lives.",
+          "pops": [
+            {
+              "kind": "note",
+              "at": 2.6,
+              "text": "A lie. I only keep the dining ledger. Someone planted that story to frame me."
+            }
+          ],
+          "cues": [
+            {
+              "at": 0,
+              "sound": "awning"
+            },
+            {
+              "at": 1.0,
+              "sound": "stamp"
+            },
+            {
+              "at": 1.6,
+              "sound": "seal"
+            }
+          ]
+        },
+        {
+          "id": "aft-l1-4",
+          "voice": "inner",
+          "room": "the service stairs",
+          "image": "aft-stairs",
+          "layout": "full",
+          "enter": "cut",
+          "line": "Someone upstairs prepaid her dinner on hotel management's account. Vesper could have complained by phone. Who needed her here in person?",
+          "pops": [
+            {
+              "kind": "note",
+              "at": 1.0,
+              "text": "Who paid to get Vesper here?"
+            }
+          ],
+          "cues": [
+            {
+              "at": 0.2,
+              "sound": "keys"
+            },
+            {
+              "at": 1.2,
+              "sound": "stairs"
+            }
+          ]
+        }
+      ]
+    },
+    "hotel-alibi-level-2": {
+      "shots": [
+        {
+          "id": "aft-l2-1",
+          "voice": "inner",
+          "room": "the Grill desk",
+          "image": "line-l2",
+          "layout": "full",
+          "enter": "fade",
+          "line": "Julian's assistant confirmed my suspicion. That extra key was for a meeting after dinner. Suite four oh four.",
+          "pops": [
+            {
+              "kind": "note",
+              "at": 4.0,
+              "clue": true
+            }
+          ],
+          "cues": [
+            {
+              "at": 0.4,
+              "sound": "pencil"
+            },
+            {
+              "at": 3.6,
+              "sound": "seal"
+            }
+          ]
+        },
+        {
+          "id": "aft-l2-2",
+          "voice": "storyteller",
+          "room": "the Grill",
+          "image": "cut-l2-glass",
+          "layout": "full",
+          "enter": "cut",
+          "line": "Julian's hand goes still around the glass. The maître d' knows about the fourth-floor room he booked under a false name.",
+          "pops": [
+            {
+              "kind": "invite",
+              "when": "Tonight",
+              "title": "Julian + Mr. Vane",
+              "note": "Replace the maître d’ before midnight",
+              "sent": "Sent by Julian's assistant",
+              "at": 0.6,
+              "struck": true
+            },
+            {
+              "kind": "note",
+              "at": 2.0,
+              "text": "Julian has withdrawn his complaint. He wants you to see the warning that brought him here.",
+              "sent": "Sent by Julian's assistant"
+            }
+          ],
+          "cues": [
+            {
+              "at": 0,
+              "sound": "rainWindow"
+            },
+            {
+              "at": 2.0,
+              "sound": "ping"
+            }
+          ]
+        },
+        {
+          "id": "aft-l2-3",
+          "voice": "inner",
+          "room": "the Grill desk",
+          "image": "line-l2",
+          "layout": "full",
+          "enter": "cut",
+          "line": "Julian drops his complaint and forwards me an anonymous warning. It came at six, addressed to the name he used for that room.",
+          "pops": [
+            {
+              "kind": "note",
+              "at": 1.0,
+              "title": "Forwarded by Julian",
+              "when": "6:00 PM · Unknown sender",
+              "text": "The maître d' has been recording guests' private lives. You are in his notes. Tonight at midnight he leaves and sells them. Tell Mr. Vane to stop him first.",
+              "sent": "Sent by Julian's assistant"
+            }
+          ],
+          "cues": [
+            {
+              "at": 1.0,
+              "sound": "ping"
+            }
+          ]
+        },
+        {
+          "id": "aft-l2-4",
+          "voice": "storyteller",
+          "room": "the Hotel Alibi",
+          "image": "house-plan",
+          "layout": "full",
+          "enter": "cut",
+          "line": "Whoever sent it knew where Julian spent his Fridays long before the maître d' did. Julian was afraid of the wrong man.",
+          "cues": [
+            {
+              "at": 1.0,
+              "sound": "stamp"
+            },
+            {
+              "at": 1.6,
+              "sound": "seal"
+            }
+          ]
+        },
+        {
+          "id": "aft-l2-5",
+          "voice": "inner",
+          "room": "the service stairs",
+          "image": "aft-stairs",
+          "layout": "full",
+          "enter": "cut",
+          "line": "I never kept notes on guests' private lives. Tonight I'm keeping notes on who set me up. Sloan in booth one might know.",
+          "pops": [
+            {
+              "kind": "note",
+              "at": 1.0,
+              "text": "Who else got that warning?"
+            }
+          ],
+          "cues": [
+            {
+              "at": 0.4,
+              "sound": "stairs"
+            }
+          ]
+        }
+      ]
+    },
+    "hotel-alibi-level-3": {
+      "shots": [
+        {
+          "id": "aft-l3-1",
+          "voice": "inner",
+          "room": "the Bar desk",
+          "image": "line-l3",
+          "layout": "full",
+          "enter": "fade",
+          "line": "Sloan's assistant confirmed the deal. She took twenty-eight thousand dollars under the table to erase a VIP client's arrest record before Monday.",
+          "pops": [
+            {
+              "kind": "note",
+              "at": 4.0,
+              "clue": true
+            }
+          ],
+          "cues": [
+            {
+              "at": 0.4,
+              "sound": "pencil"
+            },
+            {
+              "at": 3.6,
+              "sound": "seal"
+            }
+          ]
+        },
+        {
+          "id": "aft-l3-2",
+          "voice": "storyteller",
+          "room": "the Bar",
+          "image": "scene-l3",
+          "near": "near-l3",
+          "layout": "full",
+          "enter": "cut",
+          "line": "Sloan reads Julian's warning. Same message she got at six, word for word. Someone scared her into doing their dirty work.",
+          "pops": [
+            {
+              "kind": "invite",
+              "when": "After dinner",
+              "title": "Sloan + Mr. Vane",
+              "note": "Fire the maître d’ before midnight",
+              "sent": "Sent by Sloan's assistant",
+              "at": 0.6,
+              "struck": true
+            },
+            {
+              "kind": "note",
+              "at": 2.4,
+              "text": "Sloan has withdrawn her complaint. Her team is tracing the warning now.",
+              "sent": "Sent by Sloan's assistant"
+            }
+          ],
+          "cues": [
+            {
+              "at": 0.2,
+              "sound": "partition"
+            },
+            {
+              "at": 2.4,
+              "sound": "ping"
+            }
+          ]
+        },
+        {
+          "id": "aft-l3-3",
+          "voice": "inner",
+          "room": "the Bar desk",
+          "image": "line-l3",
+          "layout": "full",
+          "enter": "cut",
+          "line": "Whoever used Sloan picked the wrong fixer. She drops her complaint. Her team finds three identical warnings.",
+          "pops": [
+            {
+              "kind": "note",
+              "at": 1.0,
+              "title": "Sloan’s findings",
+              "when": "6:00 PM",
+              "text": "Vesper, Julian and Sloan received the same warning. All three messages came from Suite 909’s private Wi-Fi.",
+              "sent": "Sent by Sloan's assistant"
+            }
+          ],
+          "cues": [
+            {
+              "at": 1.0,
+              "sound": "ping"
+            }
+          ]
+        },
+        {
+          "id": "aft-l3-4",
+          "voice": "storyteller",
+          "room": "the Hotel Alibi",
+          "image": "house-plan",
+          "layout": "full",
+          "enter": "cut",
+          "line": "All three went out at six on the private Wi-Fi in Penthouse Suite nine oh nine. The owner's suite.",
+          "pops": [
+            {
+              "kind": "note",
+              "at": 1.2,
+              "text": "6:00 PM · Three identical warnings"
+            }
+          ],
+          "stamp": {
+            "text": "All three complaints withdrawn",
+            "only": "Acts 1, 2 and 3 all won"
+          },
+          "cues": [
+            {
+              "at": 1.0,
+              "sound": "stamp"
+            },
+            {
+              "at": 1.6,
+              "sound": "seal"
+            }
+          ]
+        },
+        {
+          "id": "aft-l3-5",
+          "voice": "inner",
+          "room": "the service stairs",
+          "image": "aft-stairs",
+          "layout": "full",
+          "enter": "cut",
+          "line": "Who was up there with Mr. Vane? The pantry handles every private supper. I'll start with the orders.",
+          "pops": [
+            {
+              "kind": "note",
+              "at": 1.0,
+              "text": "Ninth floor · Penthouse Suite 909"
+            }
+          ],
+          "cues": [
+            {
+              "at": 0.4,
+              "sound": "stairs"
+            },
+            {
+              "at": 2.0,
+              "sound": "thunder"
+            }
+          ]
+        }
+      ]
+    },
+    "hotel-alibi-level-4": {
+      "writeIn": {
+        "row": "SUITE 909 · Second plate ________",
+        "inked": "Camille, Julian's wife.",
+        "orderLine": "Allergy card matches Table 9’s household. Mr. Vane’s order: Leave the name out.",
+        "button": "WRITE IT IN",
+        "after": "The kitchen needs her name. Now it’s in the dining ledger.",
+        "planStamp": "IN THE LEDGER",
+        "lastCard": "Bring the dining ledger for Suite 909."
+      },
+      "shots": [
+        {
+          "id": "aft-l4-1",
+          "voice": "inner",
+          "room": "the pantry desk",
+          "image": "line-l4",
+          "layout": "full",
+          "enter": "fade",
+          "line": "The suite confirmed the allergy warning. The card on the second plate matches the household account for table nine. Julian's table.",
+          "pops": [
+            {
+              "kind": "note",
+              "at": 4.0,
+              "clue": true
+            }
+          ],
+          "cues": [
+            {
+              "at": 0.4,
+              "sound": "heart"
+            }
+          ]
+        },
+        {
+          "id": "aft-l4-2",
+          "voice": "storyteller",
+          "room": "the service lift",
+          "image": "cut-l4-lift",
+          "layout": "full",
+          "enter": "cut",
+          "line": "The kitchen needs a name for the second plate. So the maître d' writes it into the dining ledger. Camille, Julian's wife.",
+          "pops": [
+            {
+              "kind": "invite",
+              "when": "Midnight supper · Suite 909",
+              "title": "Supper in bed for two",
+              "note": "Leave the second name off the dining ledger",
+              "sent": "Sent by Suite 909 Room-Service AI",
+              "at": 0.6,
+              "stamp": "NAME RECORDED"
+            }
+          ],
+          "cues": [
+            {
+              "at": 0.3,
+              "sound": "cloche"
+            },
+            {
+              "at": 1.0,
+              "sound": "liftHum"
+            }
+          ]
+        },
+        {
+          "id": "aft-l4-3",
+          "voice": "storyteller",
+          "room": "outside Suite 909",
+          "image": "scene-l4",
+          "near": "near-l4",
+          "layout": "full",
+          "enter": "cut",
+          "line": "While Julian was downstairs trying to get the maître d' fired, Mr. Vane was trying to keep Camille off that very page.",
+          "then": "house-plan",
+          "planLabel": {
+            "place": "Suite 909",
+            "from": "a line is ringing",
+            "to": "two for supper"
+          },
+          "cues": [
+            {
+              "at": 0,
+              "sound": "rainRoof"
+            },
+            {
+              "at": 2.0,
+              "sound": "seal"
+            }
+          ]
+        },
+        {
+          "id": "aft-l4-4",
+          "voice": "inner",
+          "room": "the service stairs",
+          "image": "aft-stairs",
+          "layout": "full",
+          "enter": "cut",
+          "line": "All three complaints are gone. Mr. Vane still wants my keys on his desk by midnight. I'm taking them upstairs.",
+          "pops": [
+            {
+              "kind": "invite",
+              "when": "By midnight",
+              "title": "Mr. Vane",
+              "note": "Leave your keys on my desk",
+              "sent": "Sent by Mr. Vane's personal assistant",
+              "at": 0.6
+            },
+            {
+              "kind": "note",
+              "at": 2.0,
+              "text": "Three complaints withdrawn. Why does he still want my keys?"
+            }
+          ],
+          "cues": [
+            {
+              "at": 0.6,
+              "sound": "ping"
+            },
+            {
+              "at": 1.6,
+              "sound": "keys"
+            },
+            {
+              "at": 2.4,
+              "sound": "stairs"
+            }
+          ]
+        }
+      ]
+    },
+    "hotel-alibi-level-5": {
+      "shots": [
+        {
+          "id": "aft-l5-1",
+          "voice": "inner",
+          "room": "the floor desk",
+          "image": "line-l5",
+          "layout": "full",
+          "enter": "fade",
+          "line": "Mr. Vane's assistant just confirmed it. Table nine's bill and the morning legal papers both went to a suite missing from the register.",
+          "pops": [
+            {
+              "kind": "note",
+              "at": 4.0,
+              "clue": true
+            }
+          ],
+          "cues": [
+            {
+              "at": 0.4,
+              "sound": "twelve",
+              "count": 6
+            }
+          ]
+        },
+        {
+          "id": "aft-l5-2",
+          "voice": "storyteller",
+          "room": "Suite 909",
+          "image": "scene-l5",
+          "near": "near-l5",
+          "layout": "full",
+          "enter": "cut",
+          "line": "Camille knew about Julian's fourth-floor affair. She wanted forty-two million dollars in a divorce settlement. At six, Mr. Vane helped her send three fake warnings from this suite.",
+          "cues": [
+            {
+              "at": 0,
+              "sound": "rainSuite"
+            },
+            {
+              "at": 0.3,
+              "sound": "twelve",
+              "count": 5
+            }
+          ]
+        },
+        {
+          "id": "aft-l5-3",
+          "voice": "storyteller",
+          "room": "the Hotel Alibi",
+          "image": "house-plan",
+          "layout": "full",
+          "enter": "cut",
+          "line": "Three complaints gave him cover to fire the maître d' and pretend he'd seized a book of scandals. Julian could sign or see his affair in print.",
+          "stamp": {
+            "text": "VOID · midnight",
+            "only": "each card of Acts 1 to 3 still unstruck"
+          },
+          "cues": [
+            {
+              "at": 0.2,
+              "sound": "twelve",
+              "count": 1
+            },
+            {
+              "at": 1.0,
+              "sound": "stamp"
+            },
+            {
+              "at": 1.6,
+              "sound": "seal"
+            }
+          ]
+        },
+        {
+          "id": "aft-l5-4",
+          "voice": "inner",
+          "room": "the floor desk",
+          "image": "cut-l5-keys",
+          "layout": "full",
+          "enter": "cut",
+          "line": "I was the scapegoat. Then his assistant confirmed the suite's records on the call. Fire me now and I expose them both. I keep my keys.",
+          "pops": [
+            {
+              "kind": "invite",
+              "when": "12:01 AM",
+              "title": "Tomorrow's shift",
+              "note": "To Mr. Vane",
+              "sent": "From the maître d’",
+              "cc": true,
+              "at": 0.6
+            }
+          ],
+          "send": {
+            "over": "One last calendar invite. This one’s mine.",
+            "button": "SEND",
+            "stamp": "SENT · 12:01 AM",
+            "after": "Mr. Vane opens the door."
+          },
+          "cues": [
+            {
+              "at": 0.6,
+              "sound": "ping"
+            },
+            {
+              "at": 2.0,
+              "sound": "keys"
+            }
+          ]
+        },
+        {
+          "id": "aft-l5-5",
+          "voice": "storyteller",
+          "room": "the Hotel Alibi",
+          "image": "cut-end",
+          "layout": "full",
+          "enter": "fade",
+          "line": "At dawn, the doors of the Hotel Alibi open. The maître d' stands there, keys in hand.",
+          "cues": [
+            {
+              "at": 0,
+              "sound": "drips"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "variant": {
+    "id": "aft-l0-1",
+    "voice": "inner",
+    "room": "the Grill desk",
+    "image": "line-l2",
+    "layout": "full",
+    "enter": "fade",
+    "line": "There it is. The one detail missing from my notes, spelled out in the reply.",
+    "pops": [
+      {
+        "kind": "note",
+        "at": 4.0,
+        "clue": true
+      }
+    ],
+    "cues": [
+      {
+        "at": 0.4,
+        "sound": "pencil"
+      },
+      {
+        "at": 3.6,
+        "sound": "seal"
+      }
+    ]
+  }
+}

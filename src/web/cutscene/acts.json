@@ -1,0 +1,927 @@
+{
+  "narrator": {
+    "voice": "Charon",
+    "style": "The voice-over of a film noir: the maître d' of a grand, decadent hotel confiding in himself late on a rainy Friday night. A man in his late forties. Low, dry, smoky and unhurried, close to the microphone, almost a murmur. Wryly amused by other people's sins, with steel underneath. He never hurries and never raises his voice, and he lets a short pause sit before the last sentence."
+  },
+  "storyteller": {
+    "voice": "Gacrux",
+    "style": "The storyteller of a film noir: a woman who has watched the Hotel Alibi for years and knows every room in it, and who is on top in each. Low, warm and unhurried, close to the microphone, amused by everyone's sins and fond of the maître d'. She tells it like gossip she is proud of, never raises her voice, and lets a short pause sit before the last sentence."
+  },
+  "acts": {
+    "hotel-alibi-level-1": {
+      "open": "street",
+      "plate": "The Hotel Alibi. Nine floors above the restaurant. The maître d' runs dinner downstairs and private suppers all the way up.",
+      "shots": [
+        {
+          "id": "l1-1",
+          "voice": "storyteller",
+          "room": "the Hotel Alibi",
+          "image": "gate",
+          "layout": "full",
+          "enter": "fade",
+          "cam": [
+            0,
+            3,
+            1.04,
+            0,
+            -2,
+            1.2
+          ],
+          "fx": [
+            "rain"
+          ],
+          "line": "Friday night. Ten past eight. Before the rain stops, three guests will ask the owner to fire his maître d'.",
+          "cues": [
+            {
+              "at": 0,
+              "sound": "awning"
+            }
+          ]
+        },
+        {
+          "id": "l1-2",
+          "voice": "storyteller",
+          "room": "the Hotel Alibi",
+          "image": "cut-l1-hall",
+          "layout": "inset",
+          "slot": "a",
+          "enter": "slam",
+          "cam": [
+            -3,
+            0,
+            1.1,
+            3,
+            0,
+            1.1
+          ],
+          "focus": [
+            40,
+            62
+          ],
+          "fx": [
+            "throb"
+          ],
+          "hold": 1.5,
+          "line": "The maître d' keeps the hotel's official dining ledger. Tables, orders, bills. He's never kept a record of anyone's private life.",
+          "cues": [
+            {
+              "at": 0.1,
+              "sound": "laugh",
+              "gain": 0.8,
+              "pan": 0.3
+            },
+            {
+              "at": 3.6,
+              "sound": "creak",
+              "pan": 0.3
+            },
+            {
+              "at": 4.3,
+              "sound": "moanSoft",
+              "pan": 0.3
+            }
+          ]
+        },
+        {
+          "id": "l1-3",
+          "voice": "storyteller",
+          "room": "the Dining Room",
+          "image": "portrait-l1",
+          "layout": "tall",
+          "enter": "flash",
+          "cam": [
+            0,
+            2,
+            1.02,
+            0,
+            -2,
+            1.14
+          ],
+          "focus": [
+            50,
+            28
+          ],
+          "line": "Vesper's waiting in the lounge for her eight-fifteen table. She writes a newspaper column on society gossip, and half the city lives in fear of it.",
+          "cues": [
+            {
+              "at": 0,
+              "sound": "flash"
+            }
+          ]
+        },
+        {
+          "id": "l1-4",
+          "voice": "inner",
+          "room": "the podium",
+          "image": "line-l1",
+          "layout": "inset",
+          "slot": "b",
+          "enter": "slam",
+          "cam": [
+            2,
+            0,
+            1.06,
+            -2,
+            0,
+            1.12
+          ],
+          "focus": [
+            50,
+            55
+          ],
+          "line": "A calendar invite from Vesper's assistant. Tonight after dessert, Vesper's meeting the hotel owner, Mr. Vane, to have me fired.",
+          "pops": [
+            {
+              "kind": "invite",
+              "at": 3.2,
+              "when": "After dessert",
+              "title": "Vesper + Mr. Vane",
+              "note": "Fire the maître d’",
+              "sent": "Sent by Vesper's assistant"
+            }
+          ],
+          "cues": [
+            {
+              "at": 0,
+              "sound": "placeTone",
+              "count": 1
+            },
+            {
+              "at": 3.2,
+              "sound": "ping"
+            }
+          ]
+        },
+        {
+          "id": "l1-5",
+          "voice": "inner",
+          "room": "the podium",
+          "image": "cut-podium",
+          "layout": "full",
+          "enter": "cut",
+          "cam": [
+            0,
+            -1,
+            1.2,
+            0,
+            0,
+            1.03
+          ],
+          "focus": [
+            30,
+            50
+          ],
+          "fx": [
+            "haze"
+          ],
+          "line": "A booking gives me a polite excuse to call. Her assistant gets nervous under pressure. Let's see what slips out when I push.",
+          "pops": [
+            {
+              "kind": "note",
+              "at": 4.5,
+              "text": "4 messages before the call ends."
+            }
+          ],
+          "cues": [
+            {
+              "at": 0,
+              "sound": "hit"
+            },
+            {
+              "at": 0,
+              "sound": "placeTone",
+              "count": 1
+            },
+            {
+              "at": 0.4,
+              "sound": "heart"
+            }
+          ]
+        }
+      ]
+    },
+    "hotel-alibi-level-2": {
+      "open": "lift",
+      "plate": "Third floor. The Grill. The maître d' takes the service stairs. He always does on Friday nights.",
+      "shots": [
+        {
+          "id": "l2-1",
+          "voice": "storyteller",
+          "room": "Lift Bank A",
+          "image": "cut-l2-lift",
+          "layout": "full",
+          "enter": "fade",
+          "cam": [
+            0,
+            2,
+            1.04,
+            0,
+            -3,
+            1.2
+          ],
+          "fx": [
+            "sweep"
+          ],
+          "hold": 1.2,
+          "line": "There's a reason he takes the stairs. Even the lifts could use a little privacy.",
+          "cues": [
+            {
+              "at": 0.2,
+              "sound": "liftDoors"
+            },
+            {
+              "at": 3.2,
+              "sound": "moanRise",
+              "gain": 0.9
+            }
+          ]
+        },
+        {
+          "id": "l2-2",
+          "voice": "storyteller",
+          "room": "the Grill",
+          "image": "scene-l2",
+          "near": "near-l2",
+          "layout": "full",
+          "enter": "cut",
+          "cam": [
+            3,
+            1,
+            1.06,
+            -2,
+            -1,
+            1.16
+          ],
+          "focus": [
+            50,
+            60
+          ],
+          "line": "Table nine by the rain-streaked window. Most Fridays, a wedding ring comes off, a spare keycard comes out, and the Bordeaux is poured for two.",
+          "cues": [
+            {
+              "at": 0,
+              "sound": "cork"
+            },
+            {
+              "at": 0,
+              "sound": "rainWindow"
+            },
+            {
+              "at": 0.7,
+              "sound": "pour"
+            }
+          ]
+        },
+        {
+          "id": "l2-3",
+          "voice": "storyteller",
+          "room": "the Grill",
+          "image": "portrait-l2",
+          "layout": "tall",
+          "enter": "flash",
+          "cam": [
+            0,
+            2,
+            1.02,
+            0,
+            -2,
+            1.14
+          ],
+          "focus": [
+            50,
+            30
+          ],
+          "line": "Tonight it's five past nine. Julian, a married tech investor, came down early from the fourth floor, and his assistant is calling ahead to confirm Table nine."
+        },
+        {
+          "id": "l2-4",
+          "voice": "inner",
+          "room": "the Grill desk",
+          "image": "line-l2",
+          "layout": "inset",
+          "slot": "b",
+          "enter": "slam",
+          "cam": [
+            -2,
+            0,
+            1.06,
+            2,
+            0,
+            1.12
+          ],
+          "line": "Julian also wants Mr. Vane to replace me tonight. Pressure worked downstairs. Here, push his assistant and it'll hang up.",
+          "pops": [
+            {
+              "kind": "invite",
+              "at": 0.8,
+              "when": "Tonight",
+              "title": "Julian + Mr. Vane",
+              "note": "Replace the maître d’ before midnight",
+              "sent": "Sent by Julian's assistant"
+            }
+          ],
+          "cues": [
+            {
+              "at": 0,
+              "sound": "placeTone",
+              "count": 2
+            },
+            {
+              "at": 0.8,
+              "sound": "ping"
+            }
+          ]
+        },
+        {
+          "id": "l2-5",
+          "voice": "inner",
+          "room": "the Grill desk",
+          "image": "place-l2",
+          "layout": "full",
+          "enter": "cut",
+          "cam": [
+            0,
+            -1,
+            1.2,
+            0,
+            0,
+            1.03
+          ],
+          "focus": [
+            50,
+            50
+          ],
+          "line": "I'll start with the table. Then I'll check how that extra room key fits a quiet arrival through West Alley. No names.",
+          "pops": [
+            {
+              "kind": "note",
+              "at": 1.5,
+              "text": "Stay calm. Link the key to the arrival after dinner."
+            }
+          ],
+          "cues": [
+            {
+              "at": 0,
+              "sound": "hit"
+            },
+            {
+              "at": 0.4,
+              "sound": "heart"
+            }
+          ]
+        }
+      ]
+    },
+    "hotel-alibi-level-3": {
+      "open": "latch",
+      "plate": "Sixth floor. The bar. The maître d' has a copy of the warning. He needs someone who can trace it.",
+      "shots": [
+        {
+          "id": "l3-1",
+          "voice": "storyteller",
+          "room": "the Bar",
+          "image": "cut-l3-bar",
+          "layout": "full",
+          "enter": "fade",
+          "cam": [
+            0,
+            3,
+            1.08,
+            0,
+            -2,
+            1.18
+          ],
+          "fx": [
+            "throb"
+          ],
+          "hold": 2.6,
+          "line": "By ten, the bar is packed. A shoe slips off under a table. A room key slides across it.",
+          "cues": [
+            {
+              "at": 0.3,
+              "sound": "glass",
+              "pan": -0.3
+            },
+            {
+              "at": 4.6,
+              "sound": "thumps",
+              "count": 9,
+              "pan": 0.25
+            },
+            {
+              "at": 5.4,
+              "sound": "moanBuild",
+              "pan": 0.25
+            }
+          ]
+        },
+        {
+          "id": "l3-2",
+          "voice": "storyteller",
+          "room": "the Bar",
+          "image": "scene-l3",
+          "near": "near-l3",
+          "layout": "full",
+          "enter": "cut",
+          "cam": [
+            -2,
+            1,
+            1.04,
+            2,
+            -1,
+            1.18
+          ],
+          "focus": [
+            45,
+            55
+          ],
+          "fx": [
+            "haze"
+          ],
+          "line": "Ten o'clock. A courier's envelope already waits in booth one, behind the frosted privacy glass, five minutes before Sloan arrives.",
+          "cues": [
+            {
+              "at": 3.4,
+              "sound": "partition"
+            },
+            {
+              "at": 4.75,
+              "sound": "sealed"
+            }
+          ]
+        },
+        {
+          "id": "l3-3",
+          "voice": "storyteller",
+          "room": "the Bar",
+          "image": "portrait-l3",
+          "layout": "tall",
+          "enter": "cut",
+          "cam": [
+            0,
+            2,
+            1.02,
+            0,
+            -2,
+            1.14
+          ],
+          "focus": [
+            50,
+            28
+          ],
+          "line": "Corporations hire Sloan as a crisis fixer to make scandals disappear quietly. She's on her way up now, the third guest asking Mr. Vane to fire the maître d' before midnight.",
+          "cues": [
+            {
+              "at": 0,
+              "sound": "sealed"
+            }
+          ]
+        },
+        {
+          "id": "l3-4",
+          "voice": "inner",
+          "room": "the Bar desk",
+          "image": "line-l3",
+          "layout": "inset",
+          "slot": "a",
+          "enter": "slam",
+          "cam": [
+            0,
+            0,
+            1.04,
+            0,
+            0,
+            1.12
+          ],
+          "line": "Sloan's assistant won't volunteer a secret. If I can piece together what she's handling, the assistant might just confirm it.",
+          "pops": [
+            {
+              "kind": "invite",
+              "at": 1.0,
+              "when": "After dinner",
+              "title": "Sloan + Mr. Vane",
+              "note": "Fire the maître d’ before midnight",
+              "sent": "Sent by Sloan's assistant"
+            }
+          ],
+          "cues": [
+            {
+              "at": 0,
+              "sound": "placeTone",
+              "count": 3
+            },
+            {
+              "at": 1.0,
+              "sound": "ping"
+            }
+          ]
+        },
+        {
+          "id": "l3-5",
+          "voice": "inner",
+          "room": "the Bar desk",
+          "image": "place-l3",
+          "layout": "full",
+          "enter": "cut",
+          "cam": [
+            0,
+            -1,
+            1.2,
+            0,
+            0,
+            1.03
+          ],
+          "focus": [
+            50,
+            50
+          ],
+          "line": "No signature for the delivery. No name on the bill. I'll ask how they fit that Monday deadline.",
+          "pops": [
+            {
+              "kind": "note",
+              "at": 1.5,
+              "text": "Stay calm. Connect the delivery and the bill to the deadline."
+            }
+          ],
+          "cues": [
+            {
+              "at": 0,
+              "sound": "hit"
+            },
+            {
+              "at": 0.4,
+              "sound": "heart"
+            }
+          ]
+        }
+      ]
+    },
+    "hotel-alibi-level-4": {
+      "open": "shaft",
+      "plate": "Eleven o'clock. The eighth floor pantry. Penthouse suite nine oh nine just ordered midnight supper for two.",
+      "shots": [
+        {
+          "id": "l4-2",
+          "voice": "storyteller",
+          "room": "the pantry",
+          "image": "place-l4",
+          "layout": "full",
+          "enter": "fade",
+          "cam": [
+            -1,
+            0,
+            1.02,
+            1,
+            0,
+            1.06
+          ],
+          "focus": [
+            34,
+            52
+          ],
+          "fx": [
+            "throb"
+          ],
+          "line": "Down in the pantry, two silver covers wait on the pass while the kitchen holds the order for the ninth floor.",
+          "cues": [
+            {
+              "at": 0,
+              "sound": "rainRoof",
+              "gain": 0.4
+            },
+            {
+              "at": 0.3,
+              "sound": "cloche"
+            }
+          ]
+        },
+        {
+          "id": "l4-3",
+          "voice": "storyteller",
+          "room": "Room 907",
+          "image": "cut-l4-door",
+          "layout": "inset",
+          "slot": "a",
+          "enter": "slam",
+          "cam": [
+            0,
+            2,
+            1.1,
+            0,
+            -1,
+            1.2
+          ],
+          "fx": [
+            "throb",
+            "shake"
+          ],
+          "lead": 6.7,
+          "aside": "Upstairs on the ninth floor, a headboard rattles behind the door of Room 907. Then the corridor goes quiet.",
+          "line": "Room nine oh seven. Whoever's in there, at least they remembered to hang up the sign.",
+          "cues": [
+            {
+              "at": 0,
+              "sound": "thumps",
+              "count": 16,
+              "fast": true,
+              "pan": 0.35
+            },
+            {
+              "at": 0.2,
+              "sound": "climax",
+              "pan": 0.35,
+              "from": 4.9
+            }
+          ]
+        },
+        {
+          "id": "l4-4",
+          "voice": "storyteller",
+          "room": "Suite 909",
+          "image": "cut-l4-bed",
+          "layout": "inset",
+          "slot": "b",
+          "enter": "cut",
+          "cam": [
+            -2,
+            0,
+            1.2,
+            1,
+            0,
+            1.04
+          ],
+          "line": "Next door is Penthouse Suite nine oh nine. Mr. Vane wants supper in bed for two and his guest's name left off the dining ledger.",
+          "cues": [
+            {
+              "at": 0,
+              "sound": "rainSuite"
+            }
+          ]
+        },
+        {
+          "id": "l4-5",
+          "voice": "inner",
+          "room": "the pantry desk",
+          "image": "line-l4",
+          "layout": "inset",
+          "slot": "b",
+          "enter": "slam",
+          "cam": [
+            2,
+            0,
+            1.06,
+            -2,
+            0,
+            1.12
+          ],
+          "line": "That's the hotel's official dining record. I'm calling the suite's room service system. Mr. Vane's personal assistant has a separate line.",
+          "pops": [
+            {
+              "kind": "invite",
+              "at": 1.0,
+              "when": "Midnight supper · Suite 909",
+              "title": "Supper in bed for two",
+              "note": "Leave the second name off the dining ledger",
+              "sent": "Sent by Suite 909 Room-Service AI"
+            }
+          ],
+          "cues": [
+            {
+              "at": 0,
+              "sound": "placeTone",
+              "count": 4
+            },
+            {
+              "at": 1.0,
+              "sound": "ping"
+            }
+          ]
+        },
+        {
+          "id": "l4-6",
+          "voice": "inner",
+          "room": "the pantry desk",
+          "image": "portrait-l4",
+          "layout": "full",
+          "enter": "cut",
+          "cam": [
+            0,
+            -1,
+            1.2,
+            0,
+            0,
+            1.03
+          ],
+          "focus": [
+            50,
+            50
+          ],
+          "line": "The second plate has an unchecked allergy card. Severe shellfish allergy. I'll check the kitchen safety hold and find out whose plate it is.",
+          "pops": [
+            {
+              "kind": "note",
+              "at": 1.2,
+              "text": "Check the kitchen safety hold on the second plate."
+            }
+          ],
+          "cues": [
+            {
+              "at": 0.2,
+              "sound": "cloche"
+            },
+            {
+              "at": 0.5,
+              "sound": "heart"
+            }
+          ]
+        }
+      ]
+    },
+    "hotel-alibi-level-5": {
+      "open": "clock",
+      "plate": "Ninth floor. Outside penthouse suite nine oh nine, the maître d' has one call left.",
+      "shots": [
+        {
+          "id": "l5-1",
+          "voice": "storyteller",
+          "room": "the Hotel Alibi",
+          "image": "cut-l5-clock",
+          "layout": "full",
+          "enter": "fade",
+          "cam": [
+            0,
+            3,
+            1.04,
+            0,
+            -2,
+            1.22
+          ],
+          "focus": [
+            50,
+            30
+          ],
+          "line": "Eleven forty-five. All three guests have withdrawn their complaints. Mr. Vane still wants the keys on his desk by midnight.",
+          "cues": [
+            {
+              "at": 0,
+              "sound": "rainWindow"
+            },
+            {
+              "at": 0.2,
+              "sound": "chime"
+            }
+          ]
+        },
+        {
+          "id": "l5-2",
+          "voice": "storyteller",
+          "room": "Suite 909",
+          "image": "scene-l5",
+          "near": "near-l5",
+          "layout": "full",
+          "enter": "cut",
+          "cam": [
+            -3,
+            0,
+            1.06,
+            2,
+            -1,
+            1.18
+          ],
+          "focus": [
+            55,
+            60
+          ],
+          "line": "Three phones and a packet of legal papers. Someone has to sign in the morning, yet the suite is missing from the hotel register.",
+          "cues": [
+            {
+              "at": 0,
+              "sound": "rainSuite"
+            }
+          ]
+        },
+        {
+          "id": "l5-3",
+          "voice": "storyteller",
+          "room": "Suite 909",
+          "image": "portrait-l5",
+          "layout": "tall",
+          "enter": "flash",
+          "cam": [
+            0,
+            2,
+            1.02,
+            0,
+            -2,
+            1.14
+          ],
+          "focus": [
+            50,
+            28
+          ],
+          "line": "Mr. Vane owns the Hotel Alibi. He could have fired the maître d' himself. Why did he need three guests to ask?",
+          "cues": [
+            {
+              "at": 0,
+              "sound": "flash"
+            },
+            {
+              "at": 0,
+              "sound": "rainSuite"
+            },
+            {
+              "at": 0.6,
+              "sound": "thunder",
+              "fast": true
+            }
+          ]
+        },
+        {
+          "id": "l5-4",
+          "voice": "inner",
+          "room": "the floor desk",
+          "image": "line-l5",
+          "layout": "inset",
+          "slot": "b",
+          "enter": "slam",
+          "cam": [
+            -2,
+            0,
+            1.06,
+            2,
+            0,
+            1.12
+          ],
+          "line": "I'm outside suite nine oh nine. This time I'm calling Mr. Vane's personal assistant. I'll keep my first message calm.",
+          "pops": [
+            {
+              "kind": "invite",
+              "at": 1.0,
+              "when": "By midnight",
+              "title": "Mr. Vane",
+              "note": "Leave your keys on my desk",
+              "sent": "Sent by Mr. Vane's personal assistant"
+            }
+          ],
+          "cues": [
+            {
+              "at": 0,
+              "sound": "placeTone",
+              "count": 5
+            },
+            {
+              "at": 0,
+              "sound": "thunder"
+            },
+            {
+              "at": 1.0,
+              "sound": "ping"
+            }
+          ]
+        },
+        {
+          "id": "l5-5",
+          "voice": "inner",
+          "room": "the floor desk",
+          "image": "place-l5",
+          "layout": "full",
+          "enter": "cut",
+          "cam": [
+            0,
+            -1,
+            1.22,
+            0,
+            0,
+            1.04
+          ],
+          "focus": [
+            50,
+            60
+          ],
+          "line": "Then I'll check three things together. The six o'clock messages on the suite's Wi-Fi, the morning legal packet, and the bill sent upstairs from table nine.",
+          "pops": [
+            {
+              "kind": "note",
+              "at": 1.2,
+              "text": "Suite 909 is off the register. Check the 6:00 PM messages, morning legal packet and Table 9’s bill in one calm question."
+            }
+          ],
+          "cues": [
+            {
+              "at": 0,
+              "sound": "hit"
+            },
+            {
+              "at": 0.3,
+              "sound": "keys"
+            },
+            {
+              "at": 0.5,
+              "sound": "heart"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

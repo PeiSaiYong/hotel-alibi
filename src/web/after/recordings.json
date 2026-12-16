@@ -1,0 +1,291 @@
+{
+  "plate-l1": {
+    "slot": "plate-l1",
+    "hash": "1c2f66f4",
+    "seconds": 11.09,
+    "starts": [
+      0,
+      2.51,
+      5.39
+    ]
+  },
+  "plate-l2": {
+    "slot": "plate-l2",
+    "hash": "5692e1be",
+    "seconds": 7.93,
+    "starts": [
+      0,
+      1.3,
+      2.69,
+      5.5
+    ]
+  },
+  "plate-l3": {
+    "slot": "plate-l3",
+    "hash": "c6059dda",
+    "seconds": 8.61,
+    "starts": [
+      0,
+      1.61,
+      3.02,
+      5.79
+    ]
+  },
+  "plate-l4": {
+    "slot": "plate-l4",
+    "hash": "53a2371b",
+    "seconds": 8.82,
+    "starts": [
+      0,
+      1.79,
+      3.73
+    ]
+  },
+  "plate-l5": {
+    "slot": "plate-l5",
+    "hash": "1dcf2071",
+    "seconds": 7.84,
+    "starts": [
+      0,
+      1.59,
+      4.7
+    ]
+  },
+  "aft-l1-1": {
+    "slot": "aft-l1-1",
+    "hash": "03d397f1",
+    "seconds": 10.68,
+    "starts": [
+      0,
+      3.82,
+      8.61
+    ]
+  },
+  "aft-l1-2": {
+    "slot": "aft-l1-2",
+    "hash": "a51a405d",
+    "seconds": 11.65,
+    "starts": [
+      0,
+      4.19,
+      6.61
+    ]
+  },
+  "aft-l1-3": {
+    "slot": "aft-l1-3",
+    "hash": "3e8f8f6e",
+    "seconds": 9.8,
+    "starts": [
+      0,
+      2.77
+    ]
+  },
+  "aft-l1-4": {
+    "slot": "aft-l1-4",
+    "hash": "387ea74b",
+    "seconds": 10.58,
+    "starts": [
+      0,
+      5.58,
+      8.63
+    ]
+  },
+  "aft-l2-1": {
+    "slot": "aft-l2-1",
+    "hash": "d33830c7",
+    "seconds": 9.94,
+    "starts": [
+      0,
+      4.09,
+      8.08
+    ]
+  },
+  "aft-l2-2": {
+    "slot": "aft-l2-2",
+    "hash": "440dc2d0",
+    "seconds": 9.37,
+    "starts": [
+      0,
+      4.03
+    ]
+  },
+  "aft-l2-3": {
+    "slot": "aft-l2-3",
+    "hash": "b4688617",
+    "seconds": 9.65,
+    "starts": [
+      0,
+      5.39,
+      6.89
+    ]
+  },
+  "aft-l2-4": {
+    "slot": "aft-l2-4",
+    "hash": "5b7b4ae8",
+    "seconds": 10.35,
+    "starts": [
+      0,
+      7.27
+    ]
+  },
+  "aft-l2-5": {
+    "slot": "aft-l2-5",
+    "hash": "1cef9216",
+    "seconds": 10.07,
+    "starts": [
+      0,
+      4.09,
+      7.85
+    ]
+  },
+  "aft-l3-1": {
+    "slot": "aft-l3-1",
+    "hash": "249c6a87",
+    "seconds": 11.34,
+    "starts": [
+      0,
+      3.44
+    ]
+  },
+  "aft-l3-2": {
+    "slot": "aft-l3-2",
+    "hash": "b9d71d0c",
+    "seconds": 10.82,
+    "starts": [
+      0,
+      2.9,
+      5.35,
+      7.49
+    ]
+  },
+  "aft-l3-3": {
+    "slot": "aft-l3-3",
+    "hash": "878df751",
+    "seconds": 8.8,
+    "starts": [
+      0,
+      3.83,
+      5.74
+    ]
+  },
+  "aft-l3-4": {
+    "slot": "aft-l3-4",
+    "hash": "126625d9",
+    "seconds": 8.4,
+    "starts": [
+      0,
+      6.97
+    ]
+  },
+  "aft-l3-5": {
+    "slot": "aft-l3-5",
+    "hash": "8cf95d6c",
+    "seconds": 7.13,
+    "starts": [
+      0,
+      2.7,
+      5.78
+    ]
+  },
+  "aft-l4-1": {
+    "slot": "aft-l4-1",
+    "hash": "eb2c41ef",
+    "seconds": 9.85,
+    "starts": [
+      0,
+      3.42,
+      8.61
+    ]
+  },
+  "aft-l4-2": {
+    "slot": "aft-l4-2",
+    "hash": "5b9acb9f",
+    "seconds": 9.99,
+    "starts": [
+      0,
+      3.38,
+      8.28,
+      9.06
+    ]
+  },
+  "aft-l4-3": {
+    "slot": "aft-l4-3",
+    "hash": "4a97ccc6",
+    "seconds": 9.77,
+    "starts": [
+      0,
+      5.33
+    ]
+  },
+  "aft-l4-4": {
+    "slot": "aft-l4-4",
+    "hash": "5d3efe1a",
+    "seconds": 8.77,
+    "starts": [
+      0,
+      3.2,
+      7.37
+    ]
+  },
+  "aft-l5-1": {
+    "slot": "aft-l5-1",
+    "hash": "e89e5b78",
+    "seconds": 10.94,
+    "starts": [
+      0,
+      3.73
+    ]
+  },
+  "aft-l5-2": {
+    "slot": "aft-l5-2",
+    "hash": "23c42348",
+    "seconds": 13.98,
+    "starts": [
+      0,
+      4.15,
+      8.43,
+      9.62
+    ]
+  },
+  "aft-l5-3": {
+    "slot": "aft-l5-3",
+    "hash": "c4685ada",
+    "seconds": 12.43,
+    "starts": [
+      0,
+      7.82
+    ]
+  },
+  "aft-l5-4": {
+    "slot": "aft-l5-4",
+    "hash": "7cce2c05",
+    "seconds": 11.64,
+    "starts": [
+      0,
+      1.93,
+      6.54,
+      10.4
+    ]
+  },
+  "aft-l5-5": {
+    "slot": "aft-l5-5",
+    "hash": "5f55b5dd",
+    "seconds": 8.33,
+    "starts": [
+      0,
+      1.58,
+      4.95,
+      6.76
+    ]
+  },
+  "aft-l0-1": {
+    "slot": "aft-l0-1",
+    "hash": "866adbc4",
+    "seconds": 6.82,
+    "starts": [
+      0,
+      1.56,
+      4.94
+    ]
+  }
+}

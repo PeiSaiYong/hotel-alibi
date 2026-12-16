@@ -1,0 +1,95 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sex-lies-calendar-invites",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-08",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/play*", "/app*", "/how-it-works*"]
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "BUDGET_GUARD",
+        "class_name": "BudgetGuardDO"
+      },
+      {
+        "name": "GAME_SESSION",
+        "class_name": "GameSessionDO"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["BudgetGuardDO", "GameSessionDO"]
+    }
+  ],
+  "vars": {
+    "DAILY_BUDGET_USD": "5.00",
+    "VLLM_GPU_USD_PER_HOUR": "4.34",
+    "VLLM_BOOT_SECONDS": "75",
+    "VLLM_SCALEDOWN_SECONDS": "120",
+    "MAX_TURNS_PER_SESSION": "10",
+    "MODEL_ID": "qwen3-14b",
+    "LORA_SFT_ID": "8e16a5fb-7f04-4356-8a79-bebd3ad0adaf",
+    "LORA_GRPO_ID": "111116e8-7c87-4089-aa06-7fdaa76f9866"
+  },
+  // The public leaderboard: one ranked board and each player's best calls (src/worker/leaderboard.ts).
+  "r2_buckets": [
+    {
+      "binding": "LEADERBOARD",
+      "bucket_name": "sex-lies-leaderboard"
+    }
+  ],
+  // What a branch preview runs with (`npx wrangler preview`, which Workers Builds
+  // runs for every branch but main). Nothing here is inherited from the top level.
+  // Each preview gets its own Durable Object storage, so it keeps its own sessions
+  // and its own spend ledger: the lower daily cap is per preview, and a preview
+  // never counts against production's budget.
+  "previews": {
+    "vars": {
+      "DAILY_BUDGET_USD": "1.00",
+      "VLLM_GPU_USD_PER_HOUR": "4.34",
+      "VLLM_BOOT_SECONDS": "75",
+      "VLLM_SCALEDOWN_SECONDS": "120",
+      "MAX_TURNS_PER_SESSION": "10",
+      "MODEL_ID": "qwen3-14b",
+      "LORA_SFT_ID": "8e16a5fb-7f04-4356-8a79-bebd3ad0adaf",
+      "LORA_GRPO_ID": "111116e8-7c87-4089-aa06-7fdaa76f9866"
+    },
+    "ai": {
+      "binding": "AI"
+    },
+    "durable_objects": {
+      "bindings": [
+        {
+          "name": "BUDGET_GUARD",
+          "class_name": "BudgetGuardDO"
+        },
+        {
+          "name": "GAME_SESSION",
+          "class_name": "GameSessionDO"
+        }
+      ]
+    },
+    // Previews share one leaderboard bucket of their own, so test posts never reach the real board.
+    "r2_buckets": [
+      {
+        "binding": "LEADERBOARD",
+        "bucket_name": "sex-lies-leaderboard-preview"
+      }
+    ]
+  }
+}

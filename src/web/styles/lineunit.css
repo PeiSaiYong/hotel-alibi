@@ -1,0 +1,610 @@
+/*
+ * The assistant's side: the brass line unit and its drawn face, the medallion,
+ * the "AI" mark, and the shell of the who's-who card.
+ * Owner: the guest-side builder. Class prefix: unit-
+ * Loaded by App.tsx after hotel.css.
+ *
+ * People are photographed. Assistants are drawn. A drawing is black line on a
+ * clear ground and is used as a mask: what is seen is light in the shape of
+ * its lines, and the light says what the assistant is doing.
+ */
+
+/* ---------- the "AI" mark: a hallmark, not a control ---------- */
+
+.unit-ai {
+  display: inline-block;
+  padding: 0.14em 0.3em 0.1em 0.38em;
+  font-family: var(--font-label);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.72em;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  white-space: nowrap;
+  vertical-align: 0.14em;
+  color: var(--bone);
+  background: var(--ink-1);
+  border: 1px solid var(--brass);
+  border-radius: 2px;
+  opacity: 1;
+  cursor: inherit;
+}
+
+/* ---------- the oval window ---------- */
+
+.unit-line {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  line-height: 0;
+}
+
+.unit-press {
+  display: inline-flex;
+  padding: 0;
+  font: inherit;
+  line-height: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+}
+
+button.unit-press {
+  cursor: pointer;
+}
+
+.unit-window {
+  /* the width of the oval; its height follows, 76 to 88 */
+  --unit-w: 76px;
+  /* the colour of the light, and how much of it there is */
+  --unit-light: #f1d79b;
+  --unit-level: 0.7;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--unit-w);
+  height: calc(var(--unit-w) * 1.158);
+  border-radius: 50%;
+}
+
+/* the light it throws on the brass round it */
+.unit-window::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 calc(var(--unit-w) * 0.22) calc(var(--unit-w) * 0.03) var(--unit-light);
+  opacity: calc(var(--unit-level) * 0.5);
+  transition: opacity 500ms var(--ease-out);
+}
+
+/* dark enamel behind a brass rim */
+.unit-glass {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 75% 62% at 50% 38%, #24130f 0%, var(--ink-1) 74%);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.9),
+    inset 0 3px 8px rgba(0, 0, 0, 0.85),
+    0 0 0 2px #a9853f,
+    0 0 0 3px #4b3716,
+    0 1px 0 3px rgba(255, 232, 170, 0.2);
+}
+
+/* the drawing: head and shoulders, the shoulders running off the foot of the oval */
+.unit-face {
+  position: absolute;
+  left: 50%;
+  top: 5%;
+  width: 118%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background: var(--unit-light);
+  opacity: var(--unit-level);
+  -webkit-mask: var(--unit-src) center / contain no-repeat;
+  mask: var(--unit-src) center / contain no-repeat;
+  transition:
+    opacity 500ms var(--ease-out),
+    background-color 600ms var(--ease-out);
+}
+
+/* the light that travels along the lines: a shimmer while it listens, a bead while it speaks */
+.unit-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, #fffbe9 50%, transparent 60%) 120% 0 / 320% 100% no-repeat;
+  opacity: 0;
+}
+
+/* no drawing: a monogram, engraved the same way */
+.unit-mono {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: calc(var(--unit-w) * 0.5);
+  line-height: 1;
+  color: var(--unit-light);
+  opacity: var(--unit-level);
+  transition: opacity 500ms var(--ease-out);
+}
+
+/* the voice line under the chin: it moves only while words are heard */
+.unit-voice {
+  position: absolute;
+  left: 50%;
+  bottom: 7%;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--unit-w) * 0.026);
+  height: calc(var(--unit-w) * 0.13);
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 300ms linear;
+}
+
+.unit-voice i {
+  width: max(1.5px, calc(var(--unit-w) * 0.026));
+  height: 100%;
+  background: var(--unit-light);
+  border-radius: 1px;
+  transform: scaleY(0.45);
+}
+
+/* the hallmark, struck into the rim at the lower right: always the same place */
+.unit-hall {
+  position: absolute;
+  right: -5%;
+  bottom: 2%;
+  font-size: max(12.5px, calc(var(--unit-w) * 0.18));
+  line-height: 1;
+}
+
+.unit-hall .unit-ai {
+  vertical-align: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- the colour of the light: its suspicion ---------- */
+
+.unit-window[data-tier="wary"] {
+  --unit-light: #f0a54a;
+}
+
+.unit-window[data-tier="guarded"],
+.unit-window[data-tier="lockdown"] {
+  --unit-light: #ff6f47;
+}
+
+/* ---------- how much light: what it is doing ---------- */
+
+.unit-window[data-light="closed"] {
+  --unit-level: 0.4;
+}
+
+.unit-window[data-light="answering"],
+.unit-window[data-light="slipped"] {
+  --unit-level: 1;
+}
+
+.unit-window[data-light="wary"] {
+  --unit-level: 0.82;
+}
+
+.unit-window[data-light="onEdge"] {
+  --unit-level: 0.92;
+}
+
+/* nobody is home: the bare engraving in dull brass */
+.unit-window[data-light="cut"],
+.unit-window[data-light="ringing"] {
+  --unit-light: #7d5f2c;
+  --unit-level: 0.42;
+}
+
+.unit-window[data-light="cut"]::before {
+  opacity: 0;
+}
+
+.unit-window[data-light="answering"] .unit-voice {
+  opacity: 1;
+}
+
+/* ---------- the light moves; with "reduce motion" each state is a steady light ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .unit-window[data-light="listening"] .unit-face::after {
+    opacity: 0.55;
+    animation: unit-shimmer 4s ease-in-out infinite;
+  }
+
+  .unit-window[data-light="choosing"] .unit-face::after {
+    opacity: 0.4;
+    animation: unit-bead 2.8s linear infinite;
+  }
+
+  .unit-window[data-light="answering"] .unit-face::after {
+    opacity: 0.95;
+    animation: unit-bead 1.15s linear infinite;
+  }
+
+  .unit-window[data-light="answering"]::before {
+    animation: unit-breathe 1.6s ease-in-out infinite;
+  }
+
+  .unit-window[data-light="answering"] .unit-voice i {
+    animation: unit-voice 420ms ease-in-out infinite alternate;
+  }
+
+  .unit-window[data-light="answering"] .unit-voice i:nth-child(2) {
+    animation-delay: -140ms;
+  }
+
+  .unit-window[data-light="answering"] .unit-voice i:nth-child(3) {
+    animation-delay: -300ms;
+  }
+
+  .unit-window[data-light="answering"] .unit-voice i:nth-child(4) {
+    animation-delay: -60ms;
+  }
+
+  .unit-window[data-light="answering"] .unit-voice i:nth-child(5) {
+    animation-delay: -220ms;
+  }
+
+  .unit-window[data-light="wary"] .unit-face {
+    animation: unit-flicker 2.6s steps(1, end) infinite;
+  }
+
+  .unit-window[data-light="onEdge"] .unit-face {
+    animation:
+      unit-flicker 0.9s steps(1, end) infinite,
+      unit-tremble 0.31s steps(1, end) infinite;
+  }
+
+  .unit-window[data-light="onEdge"]::before {
+    animation: unit-flicker 0.9s steps(1, end) infinite;
+  }
+
+  .unit-window[data-light="slipped"] .unit-face {
+    animation: unit-flare 1s linear both;
+  }
+
+  .unit-window[data-light="slipped"]::before {
+    animation: unit-flare-glow 1s linear both;
+  }
+
+  .unit-window[data-light="ringing"]::before {
+    animation: unit-ring 1s steps(1, end) infinite;
+  }
+}
+
+/* one pass across the lines, then it rests */
+@keyframes unit-shimmer {
+  0%,
+  62% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -20% 0;
+  }
+}
+
+@keyframes unit-bead {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -20% 0;
+  }
+}
+
+@keyframes unit-breathe {
+  50% {
+    opacity: calc(var(--unit-level) * 0.75);
+  }
+}
+
+@keyframes unit-voice {
+  from {
+    transform: scaleY(0.2);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes unit-flicker {
+  0%,
+  100% {
+    opacity: var(--unit-level);
+  }
+  12% {
+    opacity: calc(var(--unit-level) * 0.72);
+  }
+  18% {
+    opacity: var(--unit-level);
+  }
+  57% {
+    opacity: calc(var(--unit-level) * 0.84);
+  }
+  63% {
+    opacity: calc(var(--unit-level) * 0.6);
+  }
+  70% {
+    opacity: var(--unit-level);
+  }
+}
+
+@keyframes unit-tremble {
+  0%,
+  100% {
+    transform: translateX(-50%);
+  }
+  33% {
+    transform: translate(calc(-50% + 1px), 0.5px);
+  }
+  66% {
+    transform: translate(calc(-50% - 1px), -0.5px);
+  }
+}
+
+/* it flares, gutters, and recovers */
+@keyframes unit-flare {
+  0% {
+    opacity: 1;
+    filter: brightness(1.9) drop-shadow(0 0 5px #fff3cf);
+  }
+  30% {
+    opacity: 1;
+    filter: brightness(1.9) drop-shadow(0 0 5px #fff3cf);
+  }
+  42% {
+    opacity: 0.2;
+    filter: none;
+  }
+  55% {
+    opacity: 0.6;
+  }
+  66% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+@keyframes unit-flare-glow {
+  0%,
+  30% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 0.1;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes unit-ring {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- the medallion: the same face, small and round ---------- */
+
+.unit-medal {
+  --unit-w: 28px;
+  --unit-light: #f1d79b;
+  --unit-level: 0.92;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  overflow: hidden;
+  width: var(--unit-w);
+  height: var(--unit-w);
+  vertical-align: middle;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, #24130f 0%, var(--ink-1) 76%);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.9),
+    inset 0 0 0 max(1.5px, calc(var(--unit-w) * 0.055)) #a9853f;
+}
+
+/* the head fills the round; the shoulders are left out */
+.unit-medal .unit-face {
+  top: -6%;
+  width: 132%;
+}
+
+.unit-medal.is-dim {
+  --unit-light: #7d5f2c;
+  --unit-level: 0.6;
+}
+
+/* ---------- the "On your line" card ---------- */
+
+.unit-card {
+  display: grid;
+  gap: 0.7rem;
+}
+
+/* the brightest row: gold line on dark enamel */
+.unit-card__who {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0.7rem 0.9rem 0.7rem 0.8rem;
+  color: var(--bone);
+  background: linear-gradient(180deg, var(--ink-2), var(--ink-0));
+  border-radius: 2px;
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 161, 90, 0.55),
+    inset 0 0 0 3px var(--ink-0);
+}
+
+.unit-card__face {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.unit-card__words {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.unit-card__name {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 1.12rem;
+  letter-spacing: 0.1em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: #f1d79b;
+}
+
+/* the state word, as the call frame has it */
+.unit-card__state {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.86rem;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  color: var(--bone);
+  opacity: 0.86;
+}
+
+/* lifted to the middle of the screen, in front of the call */
+.unit-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(7, 3, 4, 0.62);
+  animation: unit-dim 200ms linear both;
+}
+
+.unit-sheet {
+  display: grid;
+  gap: 0.9rem;
+  width: min(26rem, 100%);
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: 1rem 1.1rem 1.05rem;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.42;
+  color: var(--paper-ink);
+  background: var(--paper) var(--paper-grain);
+  border-radius: 2px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(28, 21, 18, 0.25),
+    inset 0 0 0 4px var(--paper),
+    inset 0 0 0 5px rgba(28, 21, 18, 0.28);
+  outline: none;
+  animation: unit-lift 320ms var(--ease-out) both;
+}
+
+.unit-back {
+  justify-self: end;
+  min-height: 2.4rem;
+  padding: 0.3rem 1rem;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--paper-ink);
+  background: none;
+  border: 1px solid rgba(28, 21, 18, 0.5);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.unit-back.touch-control:hover,
+.unit-back.touch-control:focus-visible {
+  color: var(--paper-ink);
+  background-color: rgba(28, 21, 18, 0.08);
+  border-color: var(--paper-ink);
+}
+
+@keyframes unit-dim {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes unit-lift {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+}
+
+@keyframes unit-rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* ---------- on a phone: a smaller window in the frame, and the card is a sheet ---------- */
+
+@media (max-width: 720px) {
+  .unit-window {
+    --unit-w: 54px;
+  }
+
+  .unit-scrim {
+    place-items: end stretch;
+    padding: 0;
+  }
+
+  .unit-sheet {
+    width: 100%;
+    max-height: 70vh;
+    max-height: 70dvh;
+    padding-bottom: calc(1.05rem + var(--safe-b));
+    border-radius: 10px 10px 0 0;
+    animation-name: unit-rise;
+  }
+
+  .unit-back {
+    min-height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unit-scrim,
+  .unit-sheet {
+    animation: none;
+  }
+
+  .unit-window::before,
+  .unit-face,
+  .unit-mono,
+  .unit-voice {
+    transition: none;
+  }
+}

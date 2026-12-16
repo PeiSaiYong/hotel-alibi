@@ -1,0 +1,326 @@
+/*
+ * Photographed materials.
+ *
+ * Each rule here swaps a drawn surface for a generated photograph of the real
+ * thing: the gilt frame, the brass bells, the candles, the ledger, the loose
+ * paper. Every rule sits under a `has-<slot>` class that lib/images.ts adds
+ * only when that image file exists, so the drawn version stays as the fallback.
+ * Words, numbers and anything the player can press are still live HTML on top.
+ */
+
+/* ---------- paper ---------- */
+
+.has-mat-paper .card {
+  background: var(--img-mat-paper) center / cover;
+}
+
+.has-mat-paper .card {
+  box-shadow:
+    0 20px 30px -14px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    inset 0 0 0 5px rgba(239, 230, 210, 0),
+    inset 0 0 0 6px rgba(28, 21, 18, 0.22),
+    inset 0 -14px 22px -16px rgba(60, 40, 20, 0.35);
+}
+
+/* ---------- the candles ---------- */
+
+/*
+ * Sizes sit inside :where() so the small-screen rules in stage.css, which are
+ * more specific, still decide how big a candle is there.
+ */
+
+/* the whole background is restated: the drawn stub in stage.css resets it */
+
+/* ---------- a real flame on each candle ---------- */
+
+/* ---------- the reservation book ---------- */
+
+.has-ui-ledger .ledger {
+  /* the book is allowed to lie a little over the edge of its place on the desk */
+  margin: -0.35rem -0.2rem -0.4rem;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0.5rem 1rem 0.62rem 0.74rem;
+  /* cover and page edges, measured on the 1500 x 791 photograph */
+  border-image: var(--img-ui-ledger) 24 48 30 36 fill / 0.5rem 1rem 0.62rem 0.74rem / 0 stretch;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  filter: drop-shadow(0 16px 12px rgba(0, 0, 0, 0.85));
+}
+
+/* the ruled lines are printed on each page, in step with the handwriting */
+
+/* ---------- sealing wax ---------- */
+
+.has-ui-wax .wax {
+  background: var(--img-ui-wax) center / contain no-repeat;
+  scale: 1.25;
+}
+
+.has-ui-wax .wax i {
+  display: none;
+}
+
+.has-ui-wax-broken .wax.is-broken {
+  background-image: var(--img-ui-wax-broken);
+  animation: wax-snap 0.7s var(--ease-slam);
+}
+
+@keyframes wax-snap {
+  0% {
+    transform: scale(1.5) rotate(-8deg);
+    filter: brightness(1.6);
+  }
+  100% {
+    transform: none;
+    filter: none;
+  }
+}
+
+/* ---------- blank wax: the stamp on a spent candle, and the seal on the door ---------- */
+
+/* ---------- evidence: real paper ---------- */
+
+/*
+ * Each paper is a photograph cut into nine pieces. The edge pieces are sized in
+ * cqw, a share of the paper's own width, so a torn edge or a punched hole keeps
+ * its true shape at any size; only the plain middle stretches to fit the words.
+ */
+.art,
+.chits__list li {
+  container-type: inline-size;
+}
+
+:is(
+    .has-paper-receipt .art--receipt,
+    .has-paper-valet_stub .art--valet_stub,
+    .has-paper-kitchen_ticket .art--kitchen_ticket,
+    .has-paper-folio_ledger .art--folio_ledger,
+    .has-paper-calendar_note .art--calendar_note
+  )
+  .art__paper {
+  isolation: isolate;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  clip-path: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+:is(
+    .has-paper-receipt .chit--receipt,
+    .has-paper-valet_stub .chit--valet_stub,
+    .has-paper-kitchen_ticket .chit--kitchen_ticket,
+    .has-paper-folio_ledger .chit--folio_ledger,
+    .has-paper-calendar_note .chit--calendar_note
+  ) {
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 10px 7px rgba(0, 0, 0, 0.85));
+}
+
+/* till roll: saw-cut ends, and the ring a glass left near the bottom (499 x 1300) */
+.has-paper-receipt .art--receipt .art__paper,
+.has-paper-receipt .chit--receipt {
+  border-image: var(--img-paper-receipt) 40 14 290 14 fill / 8cqw 2.8cqw 58.1cqw 2.8cqw / 0 stretch;
+  min-height: 72cqw;
+}
+
+.has-paper-receipt .art--receipt .art__paper {
+  min-height: 104cqw;
+  /* clear of the saw-cut edge, which dips on one side */
+  padding-top: calc(0.5rem + 6.5cqw);
+}
+
+.has-paper-receipt .chit--receipt {
+  padding-top: calc(0.3rem + 6cqw);
+}
+
+.has-paper-receipt .art--receipt .art__paper::after {
+  content: none;
+}
+
+/* claim tag: string hole top left, torn perforation down the right (900 x 614) */
+.has-paper-valet_stub .art--valet_stub .art__paper,
+.has-paper-valet_stub .chit--valet_stub {
+  border-image: var(--img-paper-valet_stub) 150 44 40 30 fill / 16.7cqw 4.9cqw 4.4cqw 3.3cqw / 0 stretch;
+}
+
+.has-paper-valet_stub .art--valet_stub .art__paper {
+  padding-left: max(0.8rem, 5.5cqw);
+  padding-right: calc(0.8rem + 3cqw);
+}
+
+.has-paper-valet_stub .art--valet_stub .art__paper::before {
+  content: none;
+}
+
+.has-paper-valet_stub .art__punch {
+  display: none;
+}
+
+/* the heading sits beside the hole, and everything else starts below it */
+.has-paper-valet_stub .art--valet_stub .art__head {
+  margin-left: 10.5cqw;
+  min-height: 10cqw;
+}
+
+.has-paper-valet_stub .art--valet_stub .art__head span {
+  padding-right: 0;
+}
+
+.has-paper-valet_stub .chit--valet_stub {
+  padding-top: max(0.45rem, 5.5cqw);
+}
+
+.has-paper-valet_stub .chit--valet_stub .chit__kind {
+  margin-left: 11cqw;
+  min-height: 10cqw;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+/* kitchen carbon: torn off the pad, with the hole the spike left (700 x 1066) */
+.has-paper-kitchen_ticket .art--kitchen_ticket .art__paper,
+.has-paper-kitchen_ticket .chit--kitchen_ticket {
+  border-image: var(--img-paper-kitchen_ticket) 200 14 30 14 fill / 28.6cqw 2cqw 4.3cqw 2cqw / 0 stretch;
+  padding-top: 25cqw;
+}
+
+.has-paper-kitchen_ticket .art__spike {
+  display: none;
+}
+
+/* ledger leaf: the binder holes are cut for real, so the desk shows through (900 x 700) */
+.has-paper-folio_ledger .art--folio_ledger .art__paper,
+.has-paper-folio_ledger .chit--folio_ledger {
+  border-image: var(--img-paper-folio_ledger) 16 16 16 70 fill / 1.8cqw 1.8cqw 1.8cqw 0 / 0 stretch;
+}
+
+.has-paper-folio_ledger .art--folio_ledger .art__paper {
+  padding-left: 1.45rem;
+  -webkit-mask: radial-gradient(circle at 0.66rem 50%, transparent 0.21rem, #000 calc(0.21rem + 1px)) 0 0 / 100% 2.7rem no-repeat round;
+  mask: radial-gradient(circle at 0.66rem 50%, transparent 0.21rem, #000 calc(0.21rem + 1px)) 0 0 / 100% 2.7rem no-repeat round;
+}
+
+.has-paper-folio_ledger .chit--folio_ledger {
+  padding-left: 1.05rem;
+  -webkit-mask: radial-gradient(circle at 0.5rem 50%, transparent 0.15rem, #000 calc(0.15rem + 1px)) 0 0 / 100% 2rem no-repeat round;
+  mask: radial-gradient(circle at 0.5rem 50%, transparent 0.15rem, #000 calc(0.15rem + 1px)) 0 0 / 100% 2rem no-repeat round;
+}
+
+/* the green bars are printed on the leaf, under the red column rules */
+.has-paper-folio_ledger .art--folio_ledger .art__columns {
+  z-index: -1;
+  background:
+    linear-gradient(90deg, transparent 66%, rgba(180, 40, 40, 0.4) 66% calc(66% + 1px), transparent calc(66% + 1px) 82%, rgba(180, 40, 40, 0.4) 82% calc(82% + 1px), transparent calc(82% + 1px)),
+    repeating-linear-gradient(180deg, transparent 0 1.25rem, rgba(60, 130, 90, 0.17) 1.25rem 2.5rem);
+}
+
+/* podium pad: a leaf torn off along the gum (900 x 610) */
+.has-paper-calendar_note .art--calendar_note .art__paper,
+.has-paper-calendar_note .chit--calendar_note {
+  border-image: var(--img-paper-calendar_note) 50 16 44 16 fill / 5.6cqw 1.8cqw 4.9cqw 1.8cqw / 0 stretch;
+}
+
+.has-paper-calendar_note .art--calendar_note .art__paper {
+  padding-top: calc(1.3rem + 3cqw);
+}
+
+.has-paper-calendar_note .chit--calendar_note {
+  padding-top: calc(0.45rem + 3cqw);
+}
+
+/* its ruling is printed under the pencil */
+.has-paper-calendar_note .art--calendar_note .art__paper::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 7cqw 2cqw 6cqw;
+  background:
+    linear-gradient(90deg, transparent 1.4rem, rgba(200, 60, 60, 0.4) 1.4rem calc(1.4rem + 1px), transparent calc(1.4rem + 1px)),
+    repeating-linear-gradient(180deg, transparent 0 1.45rem, rgba(70, 110, 160, 0.28) 1.45rem calc(1.45rem + 1px));
+  pointer-events: none;
+}
+
+/* ---------- small things: a paperclip, an evidence marker, barrier tape ---------- */
+
+.has-ui-clip .art__clip {
+  top: -0.95rem;
+  width: 0.72rem;
+  height: 2.8rem;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--img-ui-clip) center / contain no-repeat;
+  filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, 0.45));
+}
+
+/* the same clip holds the guest's photograph to the card */
+
+.has-ui-marker .marker {
+  top: -1.15rem;
+  left: -0.6rem;
+  width: 1.7rem;
+  height: 1.95rem;
+  place-items: center;
+  padding-bottom: 0;
+  background: var(--img-ui-marker) center / 100% 100% no-repeat;
+  clip-path: none;
+  rotate: -5deg;
+}
+
+.has-ui-marker .marker.is-seen {
+  filter: grayscale(1) brightness(0.8) drop-shadow(0 4px 4px rgba(0, 0, 0, 0.5));
+}
+
+/* ---------- the same paper stock, wherever a sheet is shown ---------- */
+
+.has-mat-paper .doc__text {
+  background:
+    linear-gradient(rgba(239, 230, 210, 0.25), rgba(239, 230, 210, 0.25)),
+    var(--img-mat-paper) center / cover;
+}
+
+.has-mat-paper .storybeat--win {
+  background:
+    linear-gradient(rgba(243, 233, 168, 0.55), rgba(243, 233, 168, 0.55)),
+    var(--img-mat-paper) center / cover;
+}
+
+/* ---------- narrow screens ---------- */
+
+@media (max-width: 520px) {
+  /* a thinner cover, so each page keeps the width its heading needs */
+  .has-ui-ledger .ledger {
+    grid-template-columns: minmax(0, 1fr) 8px minmax(0, 1fr);
+    margin-inline: -0.3rem;
+    border-width: 0.42rem 0.66rem 0.52rem 0.5rem;
+    border-image-width: 0.42rem 0.66rem 0.52rem 0.5rem;
+  }
+
+  .has-ui-ledger .ledger__page {
+    padding-inline: 0.5rem 0.3rem;
+  }
+
+  .has-ui-ledger .ledger__entry {
+    gap: 0.25rem;
+  }
+
+  .has-ui-ledger .ledger__entry b {
+    font-size: 1.04rem;
+  }
+
+  .has-ui-ledger .ledger__state i {
+    padding-inline: 0.28rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+  }
+}

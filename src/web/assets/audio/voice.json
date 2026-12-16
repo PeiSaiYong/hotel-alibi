@@ -1,0 +1,26 @@
+{
+  "hotel-alibi-level-1": {
+    "slot": "voice-l1",
+    "hash": "302c49f2"
+  },
+  "hotel-alibi-level-2": {
+    "slot": "voice-l2",
+    "hash": "7bcff6de"
+  },
+  "hotel-alibi-level-3": {
+    "slot": "voice-l3",
+    "hash": "db20401e"
+  },
+  "hotel-alibi-level-4": {
+    "slot": "voice-l4",
+    "hash": "22bfcb80"
+  },
+  "hotel-alibi-level-5": {
+    "slot": "voice-l5",
+    "hash": "cefbb912"
+  },
+  "generic-sched-1": {
+    "slot": "voice-lab",
+    "hash": "53377e32"
+  }
+}

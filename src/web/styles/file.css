@@ -1,0 +1,475 @@
+/* The file: the same night, worked under cold evidence light. */
+
+.file__tab {
+  position: relative;
+  min-height: 3rem;
+  padding: 0.5rem 0.95rem 0.6rem;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: clamp(0.95rem, 3.6vw, 1.15rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--frost-2);
+  border-radius: 6px 6px 0 0;
+  transition:
+    color 0.25s,
+    background-color 0.25s;
+}
+
+.file__tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: var(--evidence);
+  transform: scaleX(0);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.file__tab.is-on {
+  color: var(--frost);
+  background: rgba(213, 231, 234, 0.06);
+}
+
+.file__tab.is-on::after {
+  transform: scaleX(1);
+}
+
+/* ---------- podium desk ---------- */
+
+.desk__item {
+  position: absolute;
+  width: clamp(9.6rem, 44%, 15rem);
+  text-align: left;
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.6));
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.desk__item.is-seen {
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.55)) saturate(0.85);
+}
+
+/* ---------- evidence, piece by piece ---------- */
+
+.art {
+  color: var(--paper-ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.35;
+}
+
+.art__paper {
+  position: relative;
+  padding: 0.85rem 0.8rem 1rem;
+  background-color: #f4efe2;
+  background-image: var(--paper-grain);
+}
+
+.art__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.35rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 1px dashed rgba(28, 21, 18, 0.5);
+}
+
+.art__head b {
+  font-weight: 600;
+}
+
+.art__head span {
+  opacity: 0.65;
+  text-align: right;
+}
+
+.art__title {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: 0.06em;
+  line-height: 1.12;
+  text-transform: uppercase;
+}
+
+.art__filler {
+  display: grid;
+  gap: 0.34rem;
+  margin-top: 0.6rem;
+}
+
+.art__filler i {
+  height: 0.42rem;
+  background: rgba(28, 21, 18, 0.72);
+  border-radius: 1px;
+}
+
+.art__detail {
+  position: relative;
+  margin-top: 0.8rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  animation: develop 1.15s var(--ease-out) 0.35s both;
+}
+
+@keyframes develop {
+  from {
+    clip-path: inset(0 0 100% 0);
+    filter: blur(3px);
+  }
+  to {
+    clip-path: inset(0 0 -10% 0);
+    filter: blur(0);
+  }
+}
+
+/* receipt: thermal paper, torn off the roll */
+.art--receipt .art__paper {
+  padding-bottom: 1.6rem;
+  background-color: #f7f4ea;
+  clip-path: polygon(
+    0 0, 100% 0, 100% calc(100% - 7px), 95% 100%, 90% calc(100% - 7px), 85% 100%, 80% calc(100% - 7px),
+    75% 100%, 70% calc(100% - 7px), 65% 100%, 60% calc(100% - 7px), 55% 100%, 50% calc(100% - 7px),
+    45% 100%, 40% calc(100% - 7px), 35% 100%, 30% calc(100% - 7px), 25% 100%, 20% calc(100% - 7px),
+    15% 100%, 10% calc(100% - 7px), 5% 100%, 0 calc(100% - 7px)
+  );
+}
+
+.art--receipt .art__paper::after {
+  content: "";
+  position: absolute;
+  right: 12%;
+  top: 38%;
+  width: 3.4rem;
+  height: 2.2rem;
+  background: radial-gradient(closest-side, rgba(60, 40, 30, 0.32), transparent);
+  filter: blur(3px);
+  transform: rotate(-18deg);
+}
+
+.art__barcode {
+  display: block;
+  height: 1.5rem;
+  margin-top: 0.8rem;
+  background: repeating-linear-gradient(
+    90deg,
+    #1c1512 0 2px,
+    transparent 2px 3px,
+    #1c1512 3px 4px,
+    transparent 4px 7px,
+    #1c1512 7px 10px,
+    transparent 10px 12px
+  );
+  opacity: 0.85;
+}
+
+/* valet stub: a manila claim ticket, torn at the perforation */
+.art--valet_stub .art__paper {
+  padding-left: 1.5rem;
+  background-color: #e9d79f;
+  border-radius: 6px 2px 2px 6px;
+  -webkit-mask-image: radial-gradient(circle 5px at 0 50%, transparent 98%, #000) ;
+  mask-image: radial-gradient(circle 5px at 0 50%, transparent 98%, #000);
+  clip-path: polygon(0 0, 97% 0, 100% 9%, 96% 20%, 100% 33%, 97% 47%, 100% 58%, 96% 70%, 100% 84%, 97% 100%, 0 100%);
+}
+
+.art--valet_stub .art__paper::before {
+  content: "";
+  position: absolute;
+  left: 0.95rem;
+  top: 0;
+  bottom: 0;
+  border-left: 2px dotted rgba(28, 21, 18, 0.55);
+}
+
+.art__punch {
+  position: absolute;
+  right: 1.1rem;
+  top: 0.75rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--steel-0);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+.art--valet_stub .art__head span {
+  padding-right: 1.4rem;
+}
+
+/* kitchen ticket: pink carbon, red ink, spiked on the pass */
+.art--kitchen_ticket .art__paper {
+  background-color: #f2c3cc;
+  color: #a3101f;
+  padding-top: 1.5rem;
+}
+
+.art--kitchen_ticket .art__head {
+  border-bottom-color: rgba(163, 16, 31, 0.6);
+}
+
+.art--kitchen_ticket .art__filler i {
+  background: rgba(163, 16, 31, 0.7);
+}
+
+.art__spike {
+  position: absolute;
+  left: 50%;
+  top: 0.45rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--steel-0);
+  box-shadow: 0 0 0 2px rgba(163, 16, 31, 0.25);
+}
+
+/* folio ledger: green-bar accounting paper */
+.art--folio_ledger .art__paper {
+  background-color: #eef2e6;
+  background-image:
+    repeating-linear-gradient(180deg, transparent 0 1.25rem, rgba(60, 130, 90, 0.16) 1.25rem 2.5rem),
+    var(--paper-grain);
+  border-left: 0.9rem solid transparent;
+  border-image: repeating-linear-gradient(180deg, #d9decf 0 0.5rem, #0a1014 0.5rem 0.78rem, #d9decf 0.78rem 1.25rem) 0 0 0 1;
+}
+
+.art__columns {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 66%, rgba(180, 40, 40, 0.4) 66% calc(66% + 1px), transparent calc(66% + 1px) 82%, rgba(180, 40, 40, 0.4) 82% calc(82% + 1px), transparent calc(82% + 1px));
+  pointer-events: none;
+}
+
+/* calendar note: the podium pad, in red pencil */
+.art--calendar_note .art__paper {
+  padding-top: 1.3rem;
+  background-color: #f8f1da;
+  background-image:
+    linear-gradient(90deg, transparent 1.4rem, rgba(200, 60, 60, 0.4) 1.4rem calc(1.4rem + 1px), transparent calc(1.4rem + 1px)),
+    repeating-linear-gradient(180deg, transparent 0 1.45rem, rgba(70, 110, 160, 0.28) 1.45rem calc(1.45rem + 1px));
+  box-shadow: 3px 3px 0 #e6dcbb, 6px 6px 0 #d9cfae;
+}
+
+.art--calendar_note .art__title {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #b3201c;
+  transform: rotate(-1.5deg);
+}
+
+.art--calendar_note .art__detail {
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  line-height: 1.22;
+  color: #b3201c;
+}
+
+.art--calendar_note .art__filler i {
+  height: 0.2rem;
+  background: rgba(179, 32, 28, 0.55);
+  border-radius: 2px;
+}
+
+.art__clip {
+  position: absolute;
+  right: 1.2rem;
+  top: -0.55rem;
+  width: 0.8rem;
+  height: 2.1rem;
+  border: 2px solid #9aa3a8;
+  border-radius: 0.5rem;
+  box-shadow: inset 0 0 0 2px #f8f1da, inset 0 0 0 4px #9aa3a8;
+}
+
+/* cctv: a monitor frame, not paper */
+.art--cctv {
+  color: var(--phosphor);
+}
+
+.cctv {
+  padding: 0.4rem;
+  background: linear-gradient(160deg, #1b2226, #06090a);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(213, 231, 234, 0.18);
+}
+
+.cctv__screen {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #030607;
+  border-radius: 3px;
+}
+
+.cctv__frame {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.25) brightness(0.9) sepia(0.35) hue-rotate(95deg) blur(0.6px);
+}
+
+.cctv__ghost {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(22% 34% at 42% 62%, rgba(180, 230, 215, 0.55), transparent 70%),
+    radial-gradient(10% 12% at 42% 30%, rgba(180, 230, 215, 0.6), transparent 70%),
+    linear-gradient(90deg, transparent 62%, rgba(126, 240, 200, 0.18) 62% 64%, transparent 64% 80%, rgba(126, 240, 200, 0.14) 80% 82%, transparent 82%),
+    linear-gradient(180deg, #0a1513, #050a09);
+  filter: blur(5px);
+}
+
+.cctv__noise {
+  position: absolute;
+  inset: -40px;
+  background-image: var(--grain);
+  opacity: 0.4;
+  mix-blend-mode: screen;
+  animation: grain 0.5s steps(4) infinite;
+}
+
+.cctv__lines {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, transparent 0, rgba(126, 240, 200, 0.14) 50%, transparent 100%) 0 0 / 100% 30% no-repeat;
+  animation: roll 4.5s linear infinite;
+}
+
+@keyframes roll {
+  from {
+    background-position: 0 0, 0 -40%;
+  }
+  to {
+    background-position: 0 0, 0 140%;
+  }
+}
+
+.cctv__rec {
+  position: absolute;
+  left: 0.5rem;
+  top: 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: #fff;
+}
+
+.cctv__rec i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--signal);
+  animation: rec 1.2s steps(2) infinite;
+}
+
+.cctv__cam {
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.4rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 0 6px rgba(126, 240, 200, 0.8);
+}
+
+.cctv__caption {
+  padding: 0.3rem 0.5rem 0.6rem;
+}
+
+.cctv__caption .art__detail {
+  color: var(--phosphor);
+  font-size: 0.95rem;
+}
+
+/* ---------- under the lamp ---------- */
+
+.inspect {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+  padding: 4.5rem 1.2rem calc(2rem + var(--safe-b));
+  overflow-y: auto;
+  background: rgba(2, 4, 5, 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  perspective: 1200px;
+}
+
+.inspect__object {
+  position: relative;
+  width: min(24rem, 100%);
+  filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.85));
+  transform-style: preserve-3d;
+}
+
+.inspect__object .art {
+  font-size: 0.86rem;
+}
+
+.inspect__object .art__paper {
+  padding: 1.4rem 1.3rem 1.8rem;
+}
+
+.inspect__object .art--valet_stub .art__paper {
+  padding-left: 2.1rem;
+}
+
+.inspect__object .art--folio_ledger .art__paper {
+  padding-left: 1.1rem;
+}
+
+.inspect__object .art__title {
+  font-size: 1.5rem;
+}
+
+.inspect__object .art--calendar_note .art__title {
+  font-size: 2rem;
+}
+
+.inspect__object .art__head {
+  font-size: 0.7rem;
+}
+
+.inspect__object .cctv__cam {
+  font-size: 0.8rem;
+}
+
+.inspect .btn--ghost {
+  border-color: rgba(213, 231, 234, 0.4);
+  color: var(--frost);
+}
+
+/* ---------- case board ---------- */
+
+@media (min-width: 900px) {
+  /* Five narrow columns. At 1.9rem "Married VC" and "Bed for Two" ran to the
+     edge of theirs. A little smaller here, and a title always breaks its line
+     at least 0.75rem short of the column's edge. Each line keeps the height
+     it had, so nothing under a title moves. */
+
+  .desk__item {
+    width: 15rem;
+  }
+}

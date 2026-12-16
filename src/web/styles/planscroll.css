@@ -1,0 +1,407 @@
+/*
+ * The house plan as a parchment on my desk: the scroll, the marks put on it,
+ * and the lift's brass buttons.
+ * Owner: the plan builder. Class prefix: plan-scroll-, plan-floor
+ * Loaded by src/web/plan/Scroll.tsx, so it comes with whichever screen draws
+ * the scroll first: the plate before a film (planchip.css places it there) or
+ * the plan screen (plan.css places it there).
+ *
+ * The lettering of the marks is in planchip.css (chip-).
+ */
+
+/* ---------- the plan as a parchment on my desk (plan/Scroll.tsx) ---------- */
+
+/*
+ * One photograph per floor, five units wide by four high, laid over the same
+ * desk with no scroll on it. The window is filled from top to bottom, a
+ * little closer than the whole picture (--near), and closer still where that
+ * fills the window's width (up to --nearest, which still keeps the title and
+ * the bottom margin in sight). It is never drawn so wide that the parchment's
+ * own edges leave the window.
+ */
+.plan-scroll {
+  --near: 1.06;
+  --nearest: 1.18;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  container-type: size;
+  background: #120c09;
+}
+
+/* on a very wide window the picture cannot reach both sides: the desk goes on past it, dim and out of focus */
+.plan-scroll::before {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  background: var(--desk) center / cover no-repeat;
+  filter: blur(22px) brightness(0.4);
+}
+
+.plan-scroll-inner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(max(100cqw, 125cqh * var(--near)), 125cqh * var(--nearest), 122cqw);
+  aspect-ratio: 5 / 4;
+  translate: -50% -50%;
+}
+
+/* wider than the picture can be drawn: its two sides fade into the desk behind it */
+@container (min-aspect-ratio: 150 / 100) {
+  .plan-scroll-inner {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  }
+}
+
+.plan-scroll-desk,
+.plan-scroll-full,
+.plan-scroll-sheet,
+.plan-scroll-marks,
+.plan-scroll-lamp {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.plan-scroll-desk,
+.plan-scroll-full {
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* the sheet between its two rolled ends: all that shows while it unrolls */
+.plan-scroll-sheet {
+  --from-left: calc(var(--edge) * 100%);
+  --from-right: calc((1 - var(--edge) - var(--wide)) * 100%);
+  background: var(--sheet) center / 100% 100% no-repeat;
+  clip-path: inset(calc(var(--roll-top) * 100%) var(--from-right) calc(var(--roll-bottom) * 100%) var(--from-left));
+  transition: clip-path 0.9s cubic-bezier(0.3, 0.05, 0.2, 1);
+}
+
+.plan-scroll.is-rolled .plan-scroll-sheet {
+  clip-path: inset(50% var(--from-right) 50% var(--from-left));
+}
+
+/* the rolled ends: each is its own strip of the picture, and rides the edge of the sheet */
+.plan-scroll-roll {
+  position: absolute;
+  left: calc(var(--edge) * 100%);
+  width: calc(var(--wide) * 100%);
+  background-image: var(--sheet);
+  background-repeat: no-repeat;
+  background-position-x: calc(var(--edge) / (1 - var(--wide)) * 100%);
+  filter: drop-shadow(0 6px 7px rgba(0, 0, 0, 0.6));
+  transition: transform 0.9s cubic-bezier(0.3, 0.05, 0.2, 1);
+}
+
+.plan-scroll-roll--top {
+  top: 0;
+  height: calc(var(--roll-top) * 100%);
+  background-size: calc(100% / var(--wide)) calc(100% / var(--roll-top));
+  background-position-y: 0;
+}
+
+.plan-scroll-roll--bottom {
+  bottom: 0;
+  height: calc(var(--roll-bottom) * 100%);
+  background-size: calc(100% / var(--wide)) calc(100% / var(--roll-bottom));
+  background-position-y: 100%;
+}
+
+.plan-scroll.is-rolled .plan-scroll-roll--top {
+  transform: translateY(calc((0.5 - var(--roll-top)) / var(--roll-top) * 100%));
+}
+
+.plan-scroll.is-rolled .plan-scroll-roll--bottom {
+  transform: translateY(calc((0.5 - var(--roll-bottom)) / var(--roll-bottom) * -100%));
+}
+
+/* rolling up is quicker than unrolling */
+.plan-scroll.is-rolled .plan-scroll-sheet,
+.plan-scroll.is-rolled .plan-scroll-roll {
+  transition-duration: 0.42s;
+  transition-timing-function: cubic-bezier(0.5, 0, 0.8, 0.45);
+}
+
+/* once it lies flat the whole photograph takes over, with what rests on the paper's edges */
+.plan-scroll-full,
+.plan-scroll-marks {
+  opacity: 1;
+  transition: opacity 0.3s ease 0.85s;
+}
+
+.plan-scroll.is-rolled .plan-scroll-full,
+.plan-scroll.is-rolled .plan-scroll-marks {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.plan-scroll-ink,
+.plan-scroll-things {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* pencil and stamp ink take the colour of the paper under them */
+.plan-scroll-ink {
+  mix-blend-mode: multiply;
+}
+
+.plan-scroll-tape {
+  font-family: var(--font-label);
+  font-weight: 700;
+  fill: #efe6d2;
+}
+
+/* pencil and stamp ink put down over a card: above it, and still the colour of what is under */
+.plan-scroll-pressed {
+  mix-blend-mode: multiply;
+}
+
+.plan-scroll-seal {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  fill: rgba(46, 5, 9, 0.72);
+}
+
+.plan-scroll-here {
+  paint-order: stroke;
+  stroke: rgba(236, 222, 190, 0.9);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+/* the desk lamp: a warm pool from the upper left that is never quite steady */
+.plan-scroll-lamp {
+  pointer-events: none;
+  background:
+    radial-gradient(62% 58% at 24% 14%, rgba(255, 190, 110, 0.2), transparent 72%),
+    radial-gradient(120% 120% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.5));
+  animation: plan-lamp 9s linear infinite;
+}
+
+@keyframes plan-lamp {
+  0%, 100% { opacity: 1; }
+  7% { opacity: 0.9; }
+  9% { opacity: 1; }
+  41% { opacity: 0.96; }
+  43% { opacity: 0.82; }
+  44% { opacity: 0.98; }
+  70% { opacity: 0.93; }
+  72% { opacity: 1; }
+}
+
+/* the cigarette left in the ashtray, top right */
+.plan-scroll-smoke {
+  position: absolute;
+  left: 89.5%;
+  top: 0;
+  width: 5%;
+  height: 9%;
+  pointer-events: none;
+}
+
+.plan-scroll-smoke::before,
+.plan-scroll-smoke::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 250, 240, 0.34), transparent);
+  filter: blur(5px);
+  transform-origin: 50% 100%;
+  animation: plan-smoke 6.5s ease-in-out infinite;
+}
+
+.plan-scroll-smoke::after {
+  animation-delay: -3.2s;
+  animation-duration: 8s;
+}
+
+@keyframes plan-smoke {
+  0% { transform: translate(0, 60%) scale(0.5, 0.7) rotate(0deg); opacity: 0; }
+  30% { opacity: 0.8; }
+  100% { transform: translate(-45%, -70%) scale(1.5, 1.9) rotate(-14deg); opacity: 0; }
+}
+
+/*
+ * On a small picture (a phone held upright) the sheet is drawn at under half
+ * its size, and the words put on it would be too small to read. There the
+ * tape, the stamps, the dot and YOU ARE HERE are made larger where they lie,
+ * and my place in words is left to the slate under the picture.
+ */
+@container (max-width: 560px) {
+  .plan-scroll-grow {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    transform: scale(1.3);
+  }
+
+  .plan-scroll-grow--tape {
+    transform-origin: 0% 100%;
+    transform: scale(1.5);
+  }
+
+  .plan-scroll-here {
+    font-size: 19px;
+  }
+
+  .plan-scroll-mine {
+    display: none;
+  }
+}
+
+/* ---------- the lift's buttons: which floor lies on the desk ---------- */
+
+.plan-floors {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.55rem;
+  background: linear-gradient(180deg, #dcbb7c, #a67d39);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 1px rgba(28, 21, 18, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 12px 20px -8px rgba(0, 0, 0, 0.85);
+}
+
+.plan-floor {
+  position: relative;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #5a4634, #17110c 72%);
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.6),
+    0 1px 0 rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+}
+
+.plan-floor:disabled {
+  cursor: default;
+}
+
+.plan-floor-lamp {
+  position: absolute;
+  inset: 0.32rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1;
+  color: rgba(242, 233, 218, 0.62);
+  background: radial-gradient(circle at 40% 35%, #3a2c20, #0f0b08);
+}
+
+.plan-floor.is-won .plan-floor-lamp {
+  color: var(--bone);
+}
+
+/* the floor in play: its lamp is lit */
+.plan-floor.is-now .plan-floor-lamp {
+  color: #2b1608;
+  background: radial-gradient(circle at 40% 35%, #ffe2ae, #f0a54a 58%, #9a5414);
+  box-shadow: 0 0 14px rgba(240, 165, 74, 0.85);
+}
+
+/* a floor that was won: ticked in my pencil */
+.plan-floor.is-won::after {
+  content: "";
+  position: absolute;
+  right: -0.1rem;
+  top: -0.15rem;
+  width: 0.95rem;
+  height: 0.55rem;
+  border-left: 0.2rem solid #c8352f;
+  border-bottom: 0.2rem solid #c8352f;
+  rotate: -48deg;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6));
+}
+
+/* the floor lying on the desk */
+.plan-floor.is-view {
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.6),
+    0 0 0 2px #1c1512,
+    0 0 0 4px var(--bone);
+}
+
+.plan-floor.is-lit:not(.is-view) {
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.6),
+    0 0 0 2px #1c1512,
+    0 0 0 4px rgba(242, 233, 218, 0.45);
+}
+
+.plan-floor-void,
+.plan-floors-three {
+  font-family: var(--font-label);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #9d1b2a;
+  background: var(--paper);
+  border: 1.5px solid #9d1b2a;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.plan-floor-void {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  padding: 0.05rem 0.3rem;
+  font-size: 0.56rem;
+  translate: -50% -0.25rem;
+  rotate: -6deg;
+}
+
+/* stamped across the corner of the plate */
+.plan-floors-three {
+  position: absolute;
+  right: -0.5rem;
+  top: -0.85rem;
+  padding: 0.12rem 0.45rem;
+  font-size: 0.68rem;
+  rotate: -4deg;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-scroll-sheet,
+  .plan-scroll-roll,
+  .plan-scroll-full,
+  .plan-scroll-marks,
+  .plan-scroll.is-rolled .plan-scroll-sheet,
+  .plan-scroll.is-rolled .plan-scroll-roll,
+  .plan-scroll.is-rolled .plan-scroll-full,
+  .plan-scroll.is-rolled .plan-scroll-marks {
+    transition: none;
+  }
+
+  .plan-scroll-lamp,
+  .plan-scroll-smoke::before,
+  .plan-scroll-smoke::after {
+    animation: none;
+  }
+
+  .plan-scroll-smoke {
+    display: none;
+  }
+}

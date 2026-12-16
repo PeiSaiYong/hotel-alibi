@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" class="at-door">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0506" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Play Hotel Alibi. Friday night, five booking calls against live Qwen3-14B LoRA assistants. Uncover each guest's secret to find out who framed you from Penthouse Suite 909."
+    />
+    <title>Play Hotel Alibi</title>
+    <link rel="canonical" href="https://alibi.devinpei.com/game" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hotel Alibi" />
+    <meta property="og:url" content="https://alibi.devinpei.com/game" />
+    <meta property="og:title" content="Play Hotel Alibi" />
+    <meta
+      property="og:description"
+      content="Hotel Alibi, Friday night. You are the maître d'. Three guests want you fired before midnight. Interrogate their live AI assistants to uncover who framed you from Penthouse Suite 909."
+    />
+    <meta property="og:image" content="https://alibi.devinpei.com/og-card.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Hotel Alibi - Interactive film-noir mystery and live 5-stage Qwen3-14B LoRA benchmark"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Play Hotel Alibi" />
+    <meta
+      name="twitter:description"
+      content="Hotel Alibi, Friday night. You are the maître d'. Three guests want you fired before midnight. Interrogate their live AI assistants to uncover who framed you from Penthouse Suite 909."
+    />
+    <meta name="twitter:image" content="https://alibi.devinpei.com/og-card.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Hotel Alibi - Interactive film-noir mystery and live 5-stage Qwen3-14B LoRA benchmark"
+    />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- The title face, fetched alongside the page so the name never appears in a stand-in font. -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/src/web/assets/fonts/bodoni-moda-italic-latin.woff2"
+    />
+    <style>
+      html {
+        background: #070304;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      The street entrance. It is plain markup so the browser can fetch and paint
+      it before any script has run; the gate (R21Gate) draws its curtains and its
+      card over it, and the app hides it once the doors are open.
+    -->
+    <div id="doorway" class="doorway" aria-hidden="true">
+      <div class="doorway__far">
+        <picture>
+          <source media="(max-aspect-ratio: 4/5)" srcset="/src/web/assets/img/gate-tall.webp" />
+          <img src="/src/web/assets/img/gate.webp" alt="" fetchpriority="high" />
+        </picture>
+        <span class="doorway__glow"></span>
+      </div>
+      <div class="doorway__near">
+        <img src="/src/web/assets/img/gate-near.webp" alt="" fetchpriority="high" />
+      </div>
+    </div>
+    <div id="root">
+      <p class="doorway__wait">Hotel Alibi</p>
+      <!-- Shown by the stylesheet alone if the app has still not arrived after twelve seconds. -->
+      <p class="doorway__wait doorway__wait--late">
+        Still opening. If nothing happens, check your connection and reload this page.
+      </p>
+    </div>
+    <noscript>
+      <p class="doorway__wait doorway__wait--off">
+        Hotel Alibi needs JavaScript to open its doors. Turn it on and reload this page.
+      </p>
+    </noscript>
+    <script type="module" src="/src/web/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+.coach-read {
+  /* room for one line, so the reply box does not move when a read is written */
+  min-height: 1.7rem;
+  padding: 0 0.15rem;
+}
+
+.coach-read__line {
+  margin: 0.12rem 0 0;
+  font: 500 0.92rem/1.35 system-ui, sans-serif;
+  color: var(--bone);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+.coach-howto {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.35rem 0 1rem 1.5rem;
+  border-bottom: 1px solid rgba(242, 233, 218, 0.12);
+  font: 400 0.95rem/1.45 system-ui, sans-serif;
+  color: #f4e3bb;
+}
+
+.coach-howto li::marker {
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  color: var(--bone-3);
+}

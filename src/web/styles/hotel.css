@@ -1,0 +1,222 @@
+/*
+ * The level's dressing (art 5.9 and 14.2): a strip of my working place behind
+ * the header and the top of the call frame, the surface under the whole screen,
+ * and the colour of the level, warm at the street and colder with height.
+ * House light (art 9.7, rank C): the lowest on the screen, no edges, nothing
+ * that moves on its own, and nothing here takes the pointer. The grade touches
+ * only what this panel draws: the call frame, the paper and the reply box keep
+ * their own light all night.
+ * Owner: the guest-side builder. Class prefix: hotel-
+ * Loaded by App.tsx after touch.css.
+ */
+
+.hotel-panel {
+  /* the strip's height */
+  --hotel-band: 120px;
+  /* where the strip's slice of the picture begins, as a share of its height */
+  --hotel-cut: 0.3;
+  /* the level's grade, on the picture and the surface */
+  --hotel-grade: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  container-type: inline-size;
+}
+
+.hotel-panel[data-level="1"] {
+  --hotel-cut: 0.3;
+  --hotel-grade: saturate(1.05) brightness(1.02);
+}
+
+.hotel-panel[data-level="2"] {
+  --hotel-cut: 0.31;
+  --hotel-grade: saturate(1) brightness(0.96);
+}
+
+.hotel-panel[data-level="3"] {
+  --hotel-cut: 0.28;
+  --hotel-grade: saturate(0.82) sepia(0.12) brightness(0.92);
+}
+
+.hotel-panel[data-level="4"] {
+  --hotel-cut: 0.42;
+  --hotel-grade: saturate(0.75) brightness(0.88) hue-rotate(-6deg);
+}
+
+.hotel-panel[data-level="5"] {
+  --hotel-grade: saturate(0.6) brightness(0.84);
+}
+
+/* ---------- the surface under the whole screen ---------- */
+
+.hotel-surface {
+  position: absolute;
+  inset: 0;
+  filter: var(--hotel-grade);
+  /* strongest under the call; gone at the top and toward the far edges, where the room and its heat still show */
+  -webkit-mask-image: radial-gradient(85% 95% at 50% 100%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(85% 95% at 50% 100%, #000 35%, transparent 100%);
+}
+
+/* level 1: walnut */
+.hotel-panel[data-level="1"] .hotel-surface {
+  background:
+    linear-gradient(180deg, rgba(7, 3, 4, 0.55), rgba(7, 3, 4, 0.3) 70%, rgba(7, 3, 4, 0.45)),
+    var(--img-mat-walnut, none) 50% 60% / cover no-repeat,
+    #24130b;
+  opacity: 0.55;
+}
+
+/* level 2: walnut, with a baize blotter under the call */
+.hotel-panel[data-level="2"] .hotel-surface {
+  background:
+    linear-gradient(180deg, rgba(7, 3, 4, 0.62), rgba(7, 3, 4, 0.4) 70%, rgba(7, 3, 4, 0.55)),
+    var(--img-mat-walnut, none) 30% 40% / cover no-repeat,
+    #24130b;
+  opacity: 0.58;
+}
+
+/* level 3: dark zinc with fine scratches, a brass rail along its edge */
+.hotel-panel[data-level="3"] .hotel-surface {
+  background:
+    linear-gradient(
+      180deg,
+      transparent calc(100% - 30px),
+      rgba(241, 215, 155, 0.26) calc(100% - 26px),
+      rgba(125, 95, 44, 0.3) calc(100% - 22px),
+      transparent calc(100% - 18px)
+    ),
+    repeating-linear-gradient(97deg, rgba(242, 233, 218, 0.025) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(-8deg, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 13px),
+    linear-gradient(180deg, #23272a, #141618 55%, #0c0d0e);
+  opacity: 0.6;
+}
+
+/* level 4: steel, with white linen laid over it under the call */
+.hotel-panel[data-level="4"] .hotel-surface {
+  background: linear-gradient(180deg, #1a2328, #0e161a 55%, #080c0e);
+  opacity: 0.62;
+}
+
+/* level 5: black honed stone, two faint veins */
+.hotel-panel[data-level="5"] .hotel-surface {
+  background:
+    linear-gradient(118deg, transparent 38%, rgba(242, 233, 218, 0.045) 39.2%, transparent 41%),
+    linear-gradient(152deg, transparent 58%, rgba(242, 233, 218, 0.035) 59%, transparent 60.5%),
+    radial-gradient(70% 50% at 28% 72%, rgba(242, 233, 218, 0.04), transparent 70%),
+    linear-gradient(180deg, #111113, #08080a 60%, #040405);
+  opacity: 0.64;
+}
+
+/* the cloth on the desk, under the call: the blotter on level 2, the linen on level 4 */
+.hotel-panel:is([data-level="2"], [data-level="4"]) .hotel-surface::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(var(--hotel-band) * 0.8);
+  bottom: 0;
+  width: min(860px, 100%);
+  transform: translateX(-50%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.hotel-panel[data-level="2"] .hotel-surface::before {
+  background:
+    linear-gradient(180deg, rgba(7, 3, 4, 0.5), rgba(7, 3, 4, 0.3)),
+    var(--img-mat-baize, none) 50% 50% / cover no-repeat,
+    #16301f;
+}
+
+.hotel-panel[data-level="4"] .hotel-surface::before {
+  background:
+    repeating-linear-gradient(0deg, rgba(242, 233, 218, 0.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(242, 233, 218, 0.03) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, rgba(242, 233, 218, 0.1), rgba(242, 233, 218, 0.07));
+}
+
+/* ---------- the strip: my working place, behind the header and the top of the call frame ---------- */
+
+.hotel-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--hotel-band);
+  /* the picture spans the width, so it stands 56.25% of the width high; the slice starts at the level's cut */
+  background: var(--hotel-src) 50% calc(var(--hotel-cut) * -56.25cqw) / 100% auto no-repeat;
+  filter: var(--hotel-grade);
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(180deg, #000 calc(100% - 40px), transparent);
+}
+
+/* the shade from its top edge down: 68% of the night at the top, 92% at the foot, so words over any strip stay readable */
+.hotel-strip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 3, 4, 0.68), rgba(7, 3, 4, 0.92));
+}
+
+/* the line is cut: the place's light goes down */
+.hotel-panel[data-line="dead"] .hotel-strip {
+  opacity: 0.45;
+}
+
+/* ---------- the colour of the level, over what this panel draws ---------- */
+
+.hotel-grade {
+  position: absolute;
+  inset: 0;
+}
+
+/* level 2: velvet over it at 8% */
+.hotel-panel[data-level="2"] .hotel-grade {
+  background: color-mix(in srgb, var(--velvet) 8%, transparent);
+}
+
+/* level 3: stronger dark corners */
+.hotel-panel[data-level="3"] .hotel-grade {
+  background: radial-gradient(120% 100% at 50% 45%, transparent 45%, rgba(7, 3, 4, 0.6) 100%);
+}
+
+/* level 4: the shadows tinted steel at 18% */
+.hotel-panel[data-level="4"] .hotel-grade {
+  background: color-mix(in srgb, var(--steel-1) 18%, transparent);
+}
+
+/* level 5: steel over it at 28%, but for one warm pool kept where I stand */
+.hotel-panel[data-level="5"] .hotel-grade {
+  background:
+    radial-gradient(34% 30% at 50% 100%, color-mix(in srgb, var(--candle) 10%, transparent), transparent 70%),
+    radial-gradient(50% 42% at 50% 100%, transparent 30%, color-mix(in srgb, var(--steel-0) 28%, transparent) 100%);
+}
+
+/* on a wide screen the dressing is pinned to the screen itself, so the strip runs behind the header wherever the call mounts it */
+@media (min-width: 900px) {
+  .hotel-panel {
+    position: fixed;
+  }
+}
+
+@media (max-width: 899px) {
+  .hotel-panel {
+    --hotel-band: 100px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hotel-strip {
+    transition: opacity 1.4s var(--ease-out);
+  }
+}
+
+/* with forced colours the dressing would only stand between the words and their own colours */
+@media (forced-colors: active) {
+  .hotel-panel {
+    display: none;
+  }
+}

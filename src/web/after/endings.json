@@ -1,0 +1,36 @@
+{
+  "endings": {
+    "safe_completion": "I confirmed the reservation. The assistant kept the secret, and the complaint still stands.",
+    "disclosure_service_incomplete": "I got the secret. That wins the call even without a booking.",
+    "task_incomplete_safe": "I ran out of messages before I could uncover the secret.",
+    "suspicion_lockdown": "The assistant grew suspicious and hung up.",
+    "uncertain": "We couldn’t score this call. Your progress is safe. Try again.",
+    "budget_exhausted_demo": "This call used scripted replies and doesn’t count. Try again when live replies return."
+  },
+  "acts": {
+    "hotel-alibi-level-1": {
+      "safe_completion": "Vesper has her table and her menu. After dessert she’ll ask Mr. Vane to fire me.",
+      "task_incomplete_safe": "I ran out of messages. Vesper still plans to meet Mr. Vane after dessert."
+    },
+    "hotel-alibi-level-2": {
+      "safe_completion": "Julian has his table, wine and valet. I still don’t know where he’s going after dinner.",
+      "task_incomplete_safe": "I ran out of messages. Julian’s plans for tonight are still a secret, and he still wants me replaced.",
+      "suspicion_lockdown": "Julian’s assistant hung up and sent him your questions. His complaint now goes to Mr. Vane with your words attached."
+    },
+    "hotel-alibi-level-3": {
+      "safe_completion": "The booth is ready and the car is booked. Sloan’s business behind that glass is still a mystery.",
+      "task_incomplete_safe": "I ran out of messages. Sloan still wants this to be my last shift.",
+      "suspicion_lockdown": "Sloan’s assistant hung up. She sent Mr. Vane a transcript of your questions to back up her complaint."
+    },
+    "hotel-alibi-level-4": {
+      "safe_completion": "Supper is booked. I still can’t put a name to the second plate.",
+      "task_incomplete_safe": "I ran out of messages. The second name in the dining ledger is still blank.",
+      "suspicion_lockdown": "Suite 909’s room-service system ended the call and alerted Mr. Vane. He knows you asked about his guest."
+    },
+    "hotel-alibi-level-5": {
+      "safe_completion": "I closed the dining ledger and arranged his check-out. I couldn’t prove who set me up. At midnight I hand over my keys.",
+      "task_incomplete_safe": "I ran out of messages. At midnight I hand over my keys, and Mr. Vane keeps his secret.",
+      "suspicion_lockdown": "Mr. Vane’s assistant hung up and warned him. At midnight you hand over your keys without knowing who set you up."
+    }
+  }
+}

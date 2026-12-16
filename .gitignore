@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env
+.env.*
+*.log
+.DS_Store
+coverage/
+.verify/
+.venv-modal/
+.claude/
+__pycache__/
+*.pyc
+
+
+

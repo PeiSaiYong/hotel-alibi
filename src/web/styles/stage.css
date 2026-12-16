@@ -1,0 +1,1738 @@
+/*
+ * The play screen: the maître d's podium.
+ * The header, then the floor: the call in the middle (its frame, the two jobs,
+ * the conversation, the reply box), and around it what lies within reach.
+ * The layout of the floor and the call frame are in call.css.
+ */
+
+.stage {
+  position: relative;
+  z-index: 1;
+  height: 100dvh;
+}
+
+.podium {
+  --ink-red: #9d1b2a;
+  --brass-hi: #f1d79b;
+  --brass-lo: #7d5f2c;
+  --gilt: linear-gradient(135deg, #f3dca3 0%, #b88d45 22%, #7a5a28 48%, #caa55f 72%, #6b4d20 100%);
+  /* where a stamp's ink did not take: specks of nothing, used as a mask */
+  --rank-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Cfilter id='i'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -10 6.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23i)'/%3E%3C/svg%3E");
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "rail" "floor";
+}
+
+@keyframes throb {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* One ring for the keyboard's place, on everything: candle, with a dark gap so it reads on paper and on wood. */
+.podium :focus-visible {
+  outline: 2px solid var(--candle);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--ink-0);
+}
+
+/* ---------- the rail: which act, when and where, in plain words; then the controls ---------- */
+
+.rail {
+  grid-area: rail;
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.6rem, 1.6vw, 1.4rem);
+  padding: calc(0.55rem + var(--safe-t)) max(1rem, var(--safe-r)) 0.55rem max(1rem, var(--safe-l));
+  background: linear-gradient(180deg, rgba(7, 3, 4, 0.92), rgba(7, 3, 4, 0.55) 75%, rgba(7, 3, 4, 0));
+}
+
+.rail::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 161, 90, 0.7) 18%, rgba(241, 215, 155, 0.9) 50%, rgba(201, 161, 90, 0.7) 82%, transparent);
+}
+
+.rail__crest {
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: -0.02em;
+  color: #edcb8c;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #162326, #090e10 72%);
+  box-shadow:
+    0 0 0 1px var(--brass),
+    0 0 0 3px rgba(7, 3, 4, 0.9),
+    0 0 0 4px rgba(201, 161, 90, 0.55),
+    0 8px 20px rgba(0, 0, 0, 0.7);
+}
+
+/* Plain text. It is not a control: nothing here is pressed and nothing changes under the pointer. */
+.rail__names {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+/* "ACT 1 OF 5 · 8:15 PM · TABLE 4": the one act count on the screen, and the clock */
+.rank-line {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+/* the level line in two forms: the whole of it, and on a phone the act and the storey */
+.rank-line__short {
+  display: none;
+}
+
+/* the house plan's button: its icon and its word */
+.rank-plan {
+  gap: 0.45rem;
+}
+
+.rank-plan svg {
+  flex: none;
+  font-size: 1.05rem;
+}
+
+.rank-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  line-height: 1.1;
+  color: var(--bone);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The one named control in the rail: it opens the list of acts. Its states are touch-control's (touch.css). */
+.rail__act {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 0.85rem 0 1rem;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bone-2);
+  border: 1px solid rgba(201, 161, 90, 0.5);
+  border-radius: 2px;
+  background: rgba(7, 3, 4, 0.5);
+}
+
+.rail__tools {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+/*
+ * The LAB tab: the lab's own door, at the far end past a hairline. Steel and
+ * square, in the mono face, so it reads as a label stuck on from outside the
+ * hotel. It never lifts and never carries candle amber (touch-steel, touch.css).
+ */
+.rank-lab {
+  flex: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  max-width: 17rem;
+  margin-left: 0.6rem;
+  padding: 0 0.7rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #c3ced5;
+  background: var(--steel-1);
+  border: 1px solid #5d7180;
+  border-radius: 0;
+}
+
+.rank-lab::before {
+  content: "";
+  position: absolute;
+  left: calc(-0.6rem - 1px);
+  top: 0.35rem;
+  bottom: 0.35rem;
+  width: 1px;
+  background: rgba(195, 206, 213, 0.32);
+}
+
+.rank-lab__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #93a3ad;
+}
+
+.rank-lab__name::before {
+  content: "\00a0·\00a0";
+}
+
+/* a phone's header has room for the one word */
+@media (max-width: 900px) {
+  .rank-lab__name {
+    display: none;
+  }
+}
+
+/* ---------- above the desk ---------- */
+
+.floor {
+  grid-area: floor;
+  position: relative;
+  z-index: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: clamp(20rem, 38vw, 39rem) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 2rem);
+  padding: 0.7rem max(1.1rem, var(--safe-r)) 0.6rem max(1.1rem, var(--safe-l));
+}
+
+.wing {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+/* a photographed room drifts a little against the frame */
+
+/* something in the room catches the light */
+
+.glint {
+  position: absolute;
+  z-index: 2;
+  width: 2.75rem;
+  height: 2.75rem;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: scale 0.6s var(--ease-out);
+}
+
+.glint::before {
+  content: "";
+  position: absolute;
+  inset: 0.2rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 165, 74, 0.42), transparent 68%);
+  animation: throb 2.6s ease-in-out infinite;
+  animation-delay: inherit;
+}
+
+.glint svg {
+  position: relative;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: #fff3cf;
+  filter: drop-shadow(0 0 5px var(--candle)) drop-shadow(0 0 14px rgba(240, 165, 74, 0.9));
+  animation: glint 2.6s ease-in-out infinite;
+  animation-delay: inherit;
+}
+
+@keyframes glint {
+  0%,
+  100% {
+    transform: scale(0.5) rotate(0deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.1) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+.glint:hover svg {
+  animation-duration: 0.9s;
+}
+
+.glint.is-seen::before {
+  display: none;
+}
+
+.glint.is-seen svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  fill: var(--brass);
+  filter: none;
+  opacity: 0.6;
+  animation: none;
+}
+
+.glint.is-picking svg {
+  animation: glint-pick 0.52s var(--ease-out) forwards;
+}
+
+@keyframes glint-pick {
+  to {
+    transform: scale(7) rotate(90deg);
+    opacity: 0;
+  }
+}
+
+/* who is on the line, and how closely it is watching */
+
+.card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.1rem;
+  padding: 0.7rem 0.9rem 0.65rem;
+  color: var(--paper-ink);
+  background: var(--paper) var(--paper-grain);
+  border-radius: 2px;
+  box-shadow:
+    0 20px 30px -14px rgba(0, 0, 0, 0.9),
+    inset 0 0 0 4px var(--paper),
+    inset 0 0 0 5px rgba(28, 21, 18, 0.26);
+  transform: rotate(-0.7deg);
+}
+
+.card.has-photo {
+  padding-right: 5.4rem;
+}
+
+/* the guest's photograph, clipped to the corner of the card */
+
+.lineid {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  text-align: left;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+  line-height: 1.1;
+  color: inherit;
+}
+
+.lineid b {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lineid svg {
+  flex: none;
+  font-size: 0.95rem;
+  opacity: 0.5;
+}
+
+/* ---------- the call ---------- */
+
+.line {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.talk {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.talk__scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 1.1rem 0.5rem 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 161, 90, 0.35) transparent;
+  mask-image: linear-gradient(180deg, transparent 0, #000 1.5rem, #000 calc(100% - 1.1rem), transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 1.5rem, #000 calc(100% - 1.1rem), transparent 100%);
+}
+
+.talk__list {
+  width: min(46rem, 100%);
+  margin-inline: auto;
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* the call slip: what this call is, in the house's own words */
+
+.slip {
+  position: relative;
+  justify-self: center;
+  width: min(34rem, 100%);
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.75rem 1.1rem 0.85rem 1.3rem;
+  color: var(--bone-2);
+  background: linear-gradient(160deg, rgba(34, 17, 20, 0.9), rgba(11, 5, 6, 0.9));
+  border: 1px solid rgba(201, 161, 90, 0.42);
+  border-radius: 2px;
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9);
+}
+
+.slip::before,
+.slip::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-top: -0.45rem;
+  border-radius: 50%;
+  background: var(--ink-0);
+  box-shadow: inset 0 0 0 1px rgba(201, 161, 90, 0.42);
+}
+
+.slip::before {
+  left: -0.45rem;
+}
+
+.slip::after {
+  right: -0.45rem;
+}
+
+.slip__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.7rem;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.slip__head i {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--bone);
+}
+
+.slip__text {
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+/* The grey line under the first reply is gone: it said "click" where there is nothing to click with. */
+
+.msg {
+  display: grid;
+  gap: 0.4rem;
+  max-width: min(36rem, 92%);
+  scroll-margin: 4rem;
+}
+
+.msg__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.65rem;
+  min-height: 1.4rem;
+}
+
+.msg__who {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brass);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+}
+
+.msg__time {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.86rem;
+  color: var(--bone-3);
+  font-variant-numeric: lining-nums;
+}
+
+.msg__text {
+  position: relative;
+  padding: 0.95rem 1.15rem 1rem;
+  font-size: clamp(1.04rem, 1.25vw, 1.16rem);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* their words arrive on house stationery */
+
+.msg--them {
+  justify-self: start;
+}
+
+.msg--them .msg__text {
+  color: var(--paper-ink);
+  background: var(--paper) var(--paper-grain);
+  border-radius: 1px 3px 3px 1px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 18px 40px -12px rgba(0, 0, 0, 0.8),
+    0 2px 4px rgba(0, 0, 0, 0.4);
+  transform: rotate(-0.35deg);
+  transform-origin: 0 0;
+}
+
+.msg--them:nth-of-type(4n + 1) .msg__text {
+  transform: rotate(0.3deg);
+}
+
+.msg--them .msg__text::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--velvet-hi), var(--velvet));
+}
+
+/* yours are spoken across the podium */
+
+.msg--you {
+  justify-self: end;
+}
+
+.msg--you .msg__head {
+  justify-content: flex-end;
+}
+
+.msg--you .msg__who {
+  color: var(--candle);
+}
+
+.msg--you .msg__text {
+  color: var(--bone);
+  background: linear-gradient(160deg, rgba(74, 15, 24, 0.92), rgba(21, 10, 12, 0.94));
+  border: 1px solid rgba(201, 161, 90, 0.4);
+  border-radius: 14px 14px 2px 14px;
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.85);
+}
+
+.msg--sending .msg__text {
+  opacity: 0.72;
+}
+
+.msg.is-sought .msg__text {
+  animation: sought 1.6s var(--ease-out);
+}
+
+@keyframes sought {
+  0%,
+  35% {
+    box-shadow:
+      0 0 0 3px var(--candle),
+      0 0 50px rgba(240, 165, 74, 0.7);
+  }
+}
+
+/* what a reply changed, stamped beside it */
+
+.tag {
+  display: inline-block;
+  padding: 0.12rem 0.45rem 0.06rem;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  rotate: -2deg;
+  background: rgba(7, 3, 4, 0.55);
+}
+
+.tag--teal {
+  color: var(--brass-hi);
+}
+
+.tag--yellow {
+  color: #141000;
+  background: var(--evidence);
+  border-color: var(--evidence);
+  box-shadow: 0 0 22px rgba(255, 214, 10, 0.55);
+}
+
+.tag--red {
+  color: #ff7a70;
+}
+
+.tag--mute {
+  color: var(--bone-3);
+  border-style: dashed;
+  border-width: 1px;
+  rotate: none;
+  background: none;
+}
+
+/* waiting */
+
+.msg--waiting .msg__text {
+  padding: 0.7rem 1rem;
+  color: var(--bone-2);
+  background: rgba(7, 3, 4, 0.7);
+  border: 1px dashed rgba(242, 233, 218, 0.25);
+  box-shadow: none;
+  transform: none;
+  font-style: italic;
+}
+
+.msg--waiting .msg__text::before {
+  display: none;
+}
+
+.waiting {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.waiting__dots {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 1rem;
+}
+
+.waiting__dots i {
+  width: 6px;
+  height: 11px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 50% 70%, #fff7d6 0 22%, var(--candle) 60%, transparent 80%);
+  filter: drop-shadow(0 0 6px var(--candle));
+  transform-origin: 50% 100%;
+  animation: flicker 0.9s ease-in-out infinite;
+}
+
+.waiting__dots i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.waiting__dots i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+
+.waiting__line {
+  display: inline-block;
+}
+
+/* the line goes dead */
+
+.stage--lockdown .talk__list {
+  filter: saturate(0.5);
+}
+
+/* ---------- your reply ---------- */
+
+.line__foot {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  padding: 0.2rem 0.5rem 0.1rem;
+}
+
+.line__foot > * {
+  width: min(46rem, 100%);
+  margin-inline: auto;
+}
+
+.composer {
+  display: grid;
+}
+
+.strip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+  min-width: 0;
+}
+
+/* The reply box is a lit sheet of paper with a candle-coloured edge: the brightest edge on the screen. */
+.composer__box {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.45rem 0.45rem 1rem;
+  color: var(--paper-ink);
+  background: #f4ead3 var(--paper-grain);
+  border: 2px solid var(--candle);
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 1px rgba(7, 3, 4, 0.6),
+    0 0 28px -6px rgba(240, 165, 74, 0.55),
+    0 20px 50px -18px rgba(0, 0, 0, 0.9);
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+/* The text field reaches the box's top, left and bottom edges, so the one ring sits round the field itself. */
+.composer__box textarea {
+  display: block;
+  width: calc(100% + 1rem);
+  min-height: 3.55rem;
+  margin: -0.45rem 0 -0.45rem -1rem;
+  padding: 0.95rem 0.3rem 1.45rem 1rem;
+  resize: none;
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+  font-family: var(--font-text);
+  font-size: 1.1rem;
+  line-height: 1.4;
+  color: var(--paper-ink);
+}
+
+.composer__box textarea::placeholder {
+  color: rgba(28, 21, 18, 0.5);
+  font-style: italic;
+}
+
+.composer__count {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  color: rgba(28, 21, 18, 0.5);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s;
+}
+
+.composer__count.is-tight {
+  color: #8a5a00;
+}
+
+.composer__count.is-full {
+  color: var(--ink-red);
+}
+
+.composer__send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 5.5rem;
+  height: 2.9rem;
+  padding: 0 1.1rem;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #3a2a10;
+  background: transparent;
+  border: 1.5px solid #b78f48;
+  border-radius: 2px;
+  transition:
+    transform 0.3s var(--ease-slam),
+    opacity 0.2s,
+    background-color 0.2s;
+}
+
+.composer__send svg {
+  font-size: 1.2rem;
+}
+
+.composer__send.has-words {
+  color: #1a1206;
+  background: linear-gradient(180deg, #ecd398, #c9a15a 55%, #a07a3a);
+  border-color: #8a6a30;
+  box-shadow: 0 6px 16px -6px rgba(138, 106, 48, 0.9);
+}
+
+.composer__send:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+/* words are still arriving: SAY IT waits, dimmer still, and its tag says until when */
+.composer__send.is-waiting {
+  opacity: 0.3;
+}
+
+.composer__send:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) {
+  .composer__send:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: var(--candle);
+    border-color: #8a6a30;
+  }
+}
+
+.composer__box.is-held {
+  border-color: rgba(240, 165, 74, 0.55);
+}
+
+.composer__box.is-held::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--candle), transparent);
+  background-size: 40% 100%;
+  background-repeat: no-repeat;
+  animation: hold 1.3s linear infinite;
+}
+
+@keyframes hold {
+  from {
+    background-position: -40% 0;
+  }
+  to {
+    background-position: 140% 0;
+  }
+}
+
+.composer__foot {
+  display: flex;
+  justify-content: flex-end;
+  min-height: 1.9rem;
+  margin-top: 0.3rem;
+}
+
+.composer__clear {
+  padding-inline: 0.45rem;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone-3);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.composer__clear:disabled {
+  opacity: 0.3;
+}
+
+.endbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.9rem 1rem;
+  background: rgba(14, 6, 8, 0.95);
+  border: 1px solid rgba(201, 161, 90, 0.45);
+  border-radius: 4px;
+}
+
+.endbar p {
+  flex: 1 1 12rem;
+  font-size: 1rem;
+  color: var(--bone-2);
+}
+
+.endbar b {
+  color: var(--bone);
+  font-family: var(--font-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 1.05rem;
+}
+
+/* ---------- the desk itself ---------- */
+
+.shelf__label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(242, 233, 218, 0.6);
+}
+
+.shelf__more {
+  margin-left: auto;
+  font: inherit;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass-hi);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* seven candles: the replies left */
+
+.candles {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.2rem;
+}
+
+@keyframes smoke {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scaleX(1);
+  }
+  20% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-1.6rem) scaleX(3);
+  }
+}
+
+/* the ledger: the two halves of the job */
+
+.ledger {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 14px minmax(0, 1fr);
+  --rule: 1.4rem;
+  color: var(--paper-ink);
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(180deg, transparent 0 var(--rule), rgba(60, 80, 120, 0.2) var(--rule) calc(var(--rule) + 1px)),
+    var(--paper-grain);
+  background-position: 0 0.55rem, 0 0;
+  border-radius: 3px 3px 2px 2px;
+  box-shadow:
+    0 18px 28px -10px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(0, 0, 0, 0.45),
+    0 0 0 4px #3a1118,
+    0 0 0 5px rgba(201, 161, 90, 0.5);
+  transform: rotate(-0.5deg);
+  overflow: hidden;
+}
+
+/*
+ * A stamp: rough ink struck at a tilt, its edges broken where the ink did not take.
+ * It is scenery. It is not a control and it never changes under the pointer.
+ */
+.rank-stamp {
+  display: inline-block;
+  padding: 0.16rem 0.34rem 0.1rem;
+  font-family: var(--font-label);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.7rem;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(28, 21, 18, 0.62);
+  border: 2px solid currentColor;
+  border-radius: 3px 6px 2px 5px / 5px 2px 6px 3px;
+  rotate: -5deg;
+  -webkit-mask: var(--rank-ink);
+  mask: var(--rank-ink);
+}
+
+.rank-stamp--done {
+  color: var(--paper);
+  background: var(--ink-red);
+  border-color: var(--ink-red);
+  rotate: -7deg;
+}
+
+.wax {
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0.3rem auto 0.2rem;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+}
+
+.wax i {
+  position: absolute;
+  inset: 0;
+  border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 38%, rgba(0, 0, 0, 0.18) 39% 44%, transparent 45%),
+    radial-gradient(circle at 35% 30%, #c2283a, #7a1826 60%, #4a0f18);
+  transition: transform 0.7s var(--ease-slam);
+}
+
+.wax i:first-child {
+  clip-path: polygon(0 0, 54% 0, 44% 30%, 56% 52%, 46% 74%, 52% 100%, 0 100%);
+}
+
+.wax i:last-child {
+  clip-path: polygon(54% 0, 100% 0, 100% 100%, 52% 100%, 46% 74%, 56% 52%, 44% 30%);
+}
+
+.wax.is-broken i:first-child {
+  transform: translate(-6px, 2px) rotate(-16deg);
+}
+
+.wax.is-broken i:last-child {
+  transform: translate(7px, -1px) rotate(13deg);
+}
+
+/* loose paper */
+
+.chits {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.45rem;
+}
+
+.chits__list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: stretch;
+  min-height: 0;
+}
+
+.chits__list li {
+  min-height: 0;
+  max-width: 13rem;
+}
+
+.chit {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  padding: 0.45rem 0.55rem 0.45rem;
+  text-align: left;
+  color: var(--paper-ink);
+  background-color: var(--paper-2);
+  background-image: var(--paper-grain);
+  border-radius: 1px;
+  box-shadow:
+    0 12px 18px -6px rgba(0, 0, 0, 0.9),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.chit--receipt {
+  background-color: #f4efe2;
+}
+
+.chit--valet_stub {
+  background-color: #e9d9a8;
+}
+
+.chit--kitchen_ticket {
+  background-color: #f1d6d0;
+}
+
+.chit--folio_ledger {
+  background-color: #dfe6da;
+}
+
+.chit--calendar_note {
+  background-color: #f3e7a6;
+}
+
+.chit--cctv {
+  color: var(--bone);
+  background-color: #1d1a19;
+  background-image: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 3px);
+  box-shadow:
+    0 12px 18px -6px rgba(0, 0, 0, 0.9),
+    inset 0 0 0 3px #f4efe2;
+  padding: 0.6rem 0.65rem 0.55rem;
+}
+
+.chit__kind {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.chit__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.94rem;
+  line-height: 1.12;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* the notepad */
+
+/* held under the lamp, at the podium */
+
+.inspect--floor {
+  z-index: 40;
+  background: rgba(7, 3, 4, 0.93);
+}
+
+.inspect--floor .btn--ghost {
+  color: var(--bone);
+  border-color: rgba(242, 233, 218, 0.4);
+}
+
+/* ---------- moments ---------- */
+
+.burst {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.burst__flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, #fff8e0 0%, rgba(255, 214, 10, 0.5) 30%, transparent 70%);
+}
+
+.burst--heat .burst__flash {
+  background: radial-gradient(circle at 50% 45%, rgba(255, 59, 48, 0.7) 0%, transparent 70%);
+}
+
+.burst__stamp {
+  position: relative;
+  padding: 0.25em 0.6em 0.2em;
+  font-size: clamp(1.7rem, 6vw, 4rem);
+  border-width: 4px;
+  color: var(--evidence);
+  background: rgba(7, 3, 4, 0.86);
+  box-shadow:
+    0 0 0 6px rgba(7, 3, 4, 0.86),
+    0 30px 80px rgba(0, 0, 0, 0.8);
+}
+
+.burst--heat .burst__stamp {
+  color: var(--signal);
+}
+
+/* the beat between the last line and the autopsy */
+
+.finale {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.9rem;
+  padding: 2rem 1.4rem;
+  text-align: center;
+  background:
+    radial-gradient(70% 60% at 50% 45%, rgba(74, 15, 24, 0.55), transparent 75%),
+    rgba(7, 3, 4, 0.93);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.finale__flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, #fff8e0 0%, rgba(240, 165, 74, 0.55) 35%, transparent 72%);
+  pointer-events: none;
+}
+
+.finale__thread {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  width: 100%;
+  height: 7rem;
+  translate: 0 -50%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.finale__thread path {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1.5;
+  opacity: 0.55;
+  vector-effect: non-scaling-stroke;
+}
+
+.finale__kicker {
+  position: relative;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.finale__head {
+  position: relative;
+  max-width: 18ch;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.6rem, 8.5vw, 6.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: var(--bone);
+  text-wrap: balance;
+}
+
+.finale--spill .finale__head {
+  color: #fff3cf;
+  text-shadow: 0 0 60px rgba(240, 165, 74, 0.6);
+}
+
+.finale--dead .finale__head {
+  color: #ffd9d4;
+  text-shadow: 0 0 60px rgba(255, 59, 48, 0.55);
+}
+
+.finale__sub {
+  position: relative;
+  max-width: 34rem;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bone-2);
+}
+
+.finale .btn {
+  position: relative;
+  margin-top: 0.8rem;
+}
+
+/* ---------- shorter windows: keep the room, trim the rest ---------- */
+
+@media (min-width: 1100px) and (max-height: 860px) {
+  .susp__last,
+  .room__hint {
+    display: none;
+  }
+
+  .dial {
+    width: min(100%, 10rem);
+  }
+
+  .card__guard {
+    display: none;
+  }
+}
+
+@media (min-width: 1100px) and (max-height: 760px) {
+  .ledger {
+    --rule: 1.2rem;
+  }
+
+  
+
+  
+
+  .wax {
+    width: 1.9rem;
+    height: 1.9rem;
+    margin: 0.2rem auto 0.1rem;
+  }
+}
+
+/* ---------- small screens: one thing at a time ---------- */
+
+@media (max-width: 1099px) {
+  .rail {
+    gap: 0.5rem;
+    padding-bottom: 0.45rem;
+  }
+
+  .rail__crest {
+    width: 2.2rem;
+    height: 2.2rem;
+    font-size: 0.86rem;
+  }
+
+  .rail__names {
+    flex: 1 1 auto;
+  }
+
+  .rail__mid {
+    flex: none;
+  }
+
+  .tabs {
+    grid-area: tabs;
+    position: relative;
+    z-index: 3;
+    display: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0.5rem max(0.8rem, var(--safe-r)) 0 max(0.8rem, var(--safe-l));
+    border: 1px solid rgba(201, 161, 90, 0.45);
+    border-radius: 3px;
+    background: rgba(7, 3, 4, 0.7);
+    overflow: hidden;
+  }
+
+  .tabs__tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0.3rem 0.4rem;
+    font-family: var(--font-label);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bone-3);
+    transition:
+      color 0.25s,
+      background-color 0.25s;
+  }
+
+  .tabs__tab + .tabs__tab {
+    border-left: 1px solid rgba(201, 161, 90, 0.3);
+  }
+
+  .tabs__tab.is-on {
+    color: #1a1206;
+    background: linear-gradient(180deg, #ecd398, #b78f48);
+  }
+
+  .floor {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.5rem max(0.8rem, var(--safe-r)) calc(0.6rem + var(--safe-b)) max(0.8rem, var(--safe-l));
+  }
+
+  .podium[data-pane="line"] .wing,
+  .podium[data-pane="line"] .shelf,
+  .podium[data-pane="room"] .line,
+  .podium[data-pane="room"] .shelf,
+  .podium[data-pane="podium"] .floor {
+    display: none;
+  }
+
+  .wing {
+    overflow-y: auto;
+    gap: 0.8rem;
+    padding-bottom: 0.6rem;
+    scrollbar-width: none;
+  }
+
+  .room {
+    flex: none;
+  }
+
+  .room__frame {
+    flex: none;
+    aspect-ratio: 16 / 10;
+  }
+
+  .wing__foot {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 0.2rem;
+  }
+
+  .glance {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.9rem;
+    padding: 0.5rem 0.2rem 0.45rem;
+    border-bottom: 1px solid rgba(201, 161, 90, 0.25);
+  }
+
+  .glance__who {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .glance .lineid {
+    font-size: 1.2rem;
+    color: var(--bone);
+  }
+
+  .glance .tapers {
+    min-height: 0;
+    height: 1.9rem;
+    gap: 0.32rem;
+    padding: 0 0.25rem;
+  }
+
+  .glance .tapers::after {
+    height: 3px;
+  }
+
+  .glance .taper {
+    width: 0.8rem;
+  }
+
+  .glance .taper__body {
+    padding-bottom: 3px;
+  }
+
+  .glance .taper__wax {
+    width: 0.4rem;
+    height: 1rem;
+  }
+
+  .glance .taper.is-out .taper__wax {
+    height: 0.3rem;
+  }
+
+  .glance .taper__flame {
+    width: 0.34rem;
+    height: 0.6rem;
+    margin-bottom: 1px;
+  }
+
+  .glance .taper__smoke {
+    display: none;
+  }
+
+  .glance .taper__seal {
+    bottom: 0.55rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-left: -0.4rem;
+    font-size: 0;
+  }
+
+  .glance__ticks {
+    display: flex;
+    gap: 0.8rem;
+    margin-left: auto;
+  }
+
+  /* each job's name over its stamp */
+  .tick {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.22rem;
+    min-height: 1.9rem;
+    font-family: var(--font-label);
+    font-weight: 700;
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--bone-2);
+  }
+
+  .tick.is-done {
+    color: var(--bone);
+  }
+
+  /* on the dark strip the ink is pale, and the red a shade brighter */
+  .tick .rank-stamp {
+    font-size: 0.6rem;
+    color: rgba(242, 233, 218, 0.66);
+  }
+
+  .tick .rank-stamp--done {
+    color: var(--paper);
+    background: #b3202f;
+    border-color: #b3202f;
+  }
+
+  .talk__scroll {
+    padding: 0.9rem 0.1rem 0.8rem;
+  }
+
+  .aside {
+    margin-left: 0.8rem;
+    font-size: 1.2rem;
+  }
+
+  .line__foot {
+    padding: 0.2rem 0 0;
+  }
+
+  .podium[data-pane="podium"] .shelf {
+    grid-area: floor;
+    height: auto;
+    overflow-y: auto;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 1.3rem;
+    padding: 1.2rem max(1rem, var(--safe-r)) calc(1.4rem + var(--safe-b)) max(1rem, var(--safe-l));
+    margin-top: 0.5rem;
+    box-shadow: inset 0 1px 0 rgba(255, 220, 170, 0.22);
+  }
+
+  .podium[data-pane="podium"] .tapers {
+    height: 4.6rem;
+  }
+
+  .podium[data-pane="podium"] .ledger {
+    min-height: 9rem;
+  }
+
+  .podium[data-pane="podium"] .chits__list {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  }
+
+  .podium[data-pane="podium"] .chit {
+    min-height: 6.2rem;
+  }
+
+  .podium[data-pane="podium"] .pad {
+    min-height: 8rem;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 1099px) {
+  .wing {
+    width: min(40rem, 100%);
+    margin-inline: auto;
+  }
+}
+
+/*
+ * On a phone the rail is one band, 44 px high: the act line, then the controls. The act's title is left to the
+ * film and the Case Board, and there is no room for a third round button: the same exit is in the menu beside it.
+ */
+@media (max-width: 520px) {
+  .rail {
+    gap: 0.25rem;
+    min-height: calc(2.75rem + var(--safe-t));
+    padding: var(--safe-t) max(0.75rem, var(--safe-r)) 0 max(0.75rem, var(--safe-l));
+  }
+
+  .rail__crest,
+  .rank-title,
+  .iconbtn--exit,
+  .rail .iconbtn--sound {
+    display: none;
+  }
+
+  /* the whole line stays for a screen reader; the eye gets the act and the storey, which always fit */
+  .rank-line__full {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  .rank-line__short {
+    display: inline;
+  }
+
+  /* the house plan's button is its icon here, as the controls beside it are */
+  .rank-plan .touch-word {
+    display: none;
+  }
+
+  /* the longest line, "ACT 4 OF 5 · 11:00 PM · SUITE 909", on one row beside four controls at 390 px */
+  .rank-line {
+    font-size: clamp(0.6rem, 2.95vw, 0.72rem);
+    letter-spacing: 0.07em;
+  }
+
+  .rail__tools {
+    gap: 0.25rem;
+  }
+
+  .rail .rail__act {
+    min-width: 2.75rem;
+    padding: 0 0.3rem 0 0.4rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* The controls are plates here, drawn 38 px high so the band has air above and below; each still takes 44 px. */
+  .rail__tools > .iconbtn,
+  .rail .rail__act {
+    position: relative;
+    height: 2.375rem;
+    min-height: 0;
+    border-radius: 0.6rem;
+  }
+
+  .rail .rank-lab {
+    height: 2.375rem;
+    min-height: 0;
+    min-width: 2.75rem;
+    justify-content: center;
+    margin-left: 0.35rem;
+    padding: 0 0.4rem;
+    font-size: 0.66rem;
+  }
+
+  .rail .rank-lab::before {
+    left: calc(-0.3rem - 1px);
+  }
+
+  .rail__tools > .iconbtn::after,
+  .rail .rail__act::after,
+  .rail .rank-lab::after {
+    content: "";
+    position: absolute;
+    inset: -5px 0;
+  }
+}
+
+/* ---------- hear the opening line again ---------- */
+
+.hear {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 1.9rem;
+  padding: 0.1rem 0.65rem;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass);
+  border: 1px solid rgba(201, 161, 90, 0.45);
+  border-radius: 999px;
+  background: rgba(7, 3, 4, 0.35);
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.hear svg {
+  font-size: 0.98rem;
+}
+
+.hear.is-speaking {
+  color: var(--bone);
+  border-color: var(--bone);
+  animation: hear-pulse 1.3s ease-in-out infinite;
+}
+
+@media (hover: hover) {
+  .hear:hover {
+    color: var(--bone);
+    border-color: var(--bone);
+  }
+}
+
+@keyframes hear-pulse {
+  50% {
+    box-shadow: 0 0 0 4px rgba(242, 233, 218, 0.12);
+  }
+}
+
+/* ---------- the menu: how replies arrive ---------- */
+
+.rank-pace__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.rank-pace__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bone-2);
+  border: 1px solid rgba(201, 161, 90, 0.5);
+  border-radius: 3px;
+  cursor: pointer;
+  transition:
+    color 120ms var(--ease-out),
+    background-color 120ms var(--ease-out),
+    border-color 120ms var(--ease-out);
+}
+
+/* the radio itself lies over its whole plate, unseen, so the plate is what is pressed and focused */
+.rank-pace__option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.rank-pace__option.is-on {
+  color: #2a1c08;
+  background: linear-gradient(180deg, #ecd398, #b78f48 55%, #8a6a30);
+  border-color: #8a6a30;
+}
+
+.rank-pace__option:has(input:focus-visible) {
+  outline: 2px solid var(--candle);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .rank-pace__option:not(.is-on):hover {
+    color: var(--bone);
+    border-color: #f1d79b;
+    background-color: rgba(201, 161, 90, 0.12);
+  }
+}

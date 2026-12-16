@@ -1,0 +1,346 @@
+/*
+ * Paper: the things on the desk, and how one opens in front of the player and
+ * goes back.
+ * Owner: the paper builder. Class prefix: prop-
+ * Loaded by App.tsx after lineunit.css.
+ *
+ * The lift, as a recipe for anything else that opens in front of the player
+ * (the "On your line" card, the full house plan): the object on the desk and
+ * the object in front are one motion element pair with the same `layoutId`;
+ * the front one mounts inside AnimatePresence with the spring
+ * { stiffness: 260, damping: 26, mass: .9 } as its layout transition, the one
+ * on the desk carries { duration: .26, ease: [.4, 0, .2, 1] } as its layout
+ * transition for the way back; the dimming is its own layer (.prop-scrim),
+ * so the object is never faded with the room.
+ */
+
+/* ---------- the papers on the desk ---------- */
+
+.prop-label {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.prop-label span {
+  font: 400 0.875rem/1.35 system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--bone-2);
+}
+
+.chits .shelf__more {
+  flex: none;
+  white-space: nowrap;
+  letter-spacing: 0.06em;
+}
+
+/* Where a paper lies. While it is held up, its place keeps a faint outline,
+   so the eye knows where it came from and where it goes back. */
+.prop-slot {
+  position: relative;
+}
+
+.prop-slot::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(242, 233, 218, 0.3);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.prop-chit {
+  min-height: 44px;
+}
+
+/* The candle rim when the hand is on it. */
+.prop-chit::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 1px rgba(240, 165, 74, 0.7),
+    0 0 18px rgba(240, 165, 74, 0.28);
+  opacity: 0;
+  transition: opacity 140ms ease;
+  pointer-events: none;
+}
+
+.prop-chit:focus-visible::after {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .prop-chit:hover::after {
+    opacity: 1;
+  }
+}
+
+/* The one mark of a paper not read yet. It goes once the paper is read. */
+.prop-glint {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 12px;
+  height: 12px;
+  fill: #fff3cf;
+  filter: drop-shadow(0 0 3px rgba(240, 165, 74, 0.95)) drop-shadow(0 0 9px rgba(240, 165, 74, 0.5));
+  pointer-events: none;
+  animation: prop-twinkle 2.8s ease-in-out infinite;
+}
+
+@keyframes prop-twinkle {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* What the name tag says, printed small on the paper's lower edge where
+   there is no pointer to bring a tag up. */
+.prop-caption {
+  margin-top: auto;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  opacity: 0.72;
+}
+
+@media (min-width: 721px) {
+  .prop-caption {
+    display: none;
+  }
+}
+
+/* ---------- a paper held up in front of the player ---------- */
+
+/* The room stays dimly in view behind the paper. The dimming is its own layer,
+   so the paper itself is never faded with it. */
+.prop-stage {
+  gap: 0;
+  padding: 3.5rem 1.2rem calc(1.5rem + var(--safe-b));
+  /* a paper sliding off past the edge never makes the room scroll sideways */
+  overflow-x: hidden;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.prop-scrim {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(60% 50% at 50% 46%, rgba(240, 165, 74, 0.16), transparent 70%),
+    rgba(7, 3, 4, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.prop-hold {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  width: min(26.25rem, 100%);
+}
+
+.prop-read {
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  width: 100%;
+  min-height: 0;
+}
+
+.prop-foot {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.prop-card {
+  width: 100%;
+}
+
+/* Turning to another paper: "1 of 3" between two arrows, left of "Put it back". */
+.prop-foot--turns {
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.prop-pager {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.prop-turn {
+  width: 2.9rem;
+  padding: 0;
+  font-size: 1.2rem;
+}
+
+.prop-turn__back {
+  transform: rotate(90deg);
+}
+
+.prop-turn__on {
+  transform: rotate(-90deg);
+}
+
+.prop-count {
+  min-width: 4.4rem;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--bone-2);
+}
+
+/* The paper that was in hand, sliding off as the next comes up: a still copy
+   drawn where it was (against the dimmed room, so it stays put while the next
+   paper changes the layout), under the paper now in hand. */
+.prop-leaving {
+  position: fixed;
+  margin: 0;
+  pointer-events: none;
+}
+
+.prop-leaving .prop-face {
+  animation: none;
+}
+
+/* A paper turned to arrives in 220 ms, so its words come up sooner than on the lift. */
+.prop-card--turned .prop-face {
+  animation-delay: 140ms;
+}
+
+/* The words come up as the paper arrives: they rise 6 px and are readable
+   before 450 ms. */
+.prop-face {
+  animation: prop-face 160ms var(--ease-out) 240ms both;
+}
+
+@keyframes prop-face {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Guide text sits outside the illustrated object and stays upright on every floor. */
+.prop-under {
+  position: relative;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  background: #17191b;
+  border: 1px solid #595347;
+  border-radius: 4px;
+  font: 400 1rem/1.45 system-ui, sans-serif;
+  text-align: left;
+  color: var(--bone);
+}
+
+.prop-under strong {
+  display: block;
+  font: 700 0.9rem/1.25 var(--font-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass-hi);
+}
+
+.prop-under p {
+  margin: 0.35rem 0 0;
+  text-wrap: pretty;
+}
+
+/* A phone: a sheet from the bottom, at most 70% of the height, so the call
+   frame and the job plates stay in view above it. No blur (slow on phones),
+   a darker room instead, and the sheet has its own dark ground so nothing
+   behind shows through the line. Swipe the paper down to put it back. */
+@media (max-width: 720px) {
+  .prop-stage {
+    align-content: end;
+    padding: 0;
+  }
+
+  .prop-scrim {
+    background: rgba(7, 3, 4, 0.82);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .prop-hold {
+    grid-template-rows: minmax(0, 1fr) auto;
+    width: 100%;
+    max-height: 70dvh;
+    gap: 0.6rem;
+    padding: 0 1rem calc(0.75rem + var(--safe-b));
+    background:
+      linear-gradient(180deg, rgba(122, 24, 38, 0.2), transparent 8rem),
+      #120809;
+    border-top: 1px solid rgba(201, 161, 90, 0.35);
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.6);
+  }
+
+  /* The paper and its line scroll if they must; "Put it back" stays put. */
+  .prop-read {
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    gap: 0.7rem;
+    padding: 0.9rem 0.4rem 0.2rem;
+  }
+
+  .prop-card {
+    width: min(100%, 20rem);
+  }
+
+  /* A still frame held up on a phone is cropped a little wider, so the line
+     under it is in view without scrolling. */
+  .prop-screen {
+    aspect-ratio: 16 / 10;
+  }
+
+  .prop-back {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+
+  /* Swipe sideways for the next paper. The arrows share the row with "Put it back"
+     where there is room, so the paper and its line keep the height. */
+  .prop-foot--turns {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .prop-foot--turns .prop-back {
+    flex: 1 1 9rem;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prop-glint,
+  .prop-face {
+    animation: none;
+  }
+}

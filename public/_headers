@@ -1,0 +1,27 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+
+# Files under /assets/ carry a hash of their contents in their name, so a given
+# URL never changes. Browsers keep them for a week without asking, and after
+# that show the copy they have while they check it in the background.
+# Not "immutable" for a year: this site answers a missing file with the home
+# page, so one bad answer during a deploy would otherwise be kept for a year.
+/assets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=31536000
+
+/favicon.ico
+  Cache-Control: public, max-age=604800
+/favicon.svg
+  Cache-Control: public, max-age=604800
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800
+/og-card.png
+  Cache-Control: public, max-age=604800
+/robots.txt
+  Cache-Control: public, max-age=604800
+/taste/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

@@ -1,0 +1,47 @@
+:root {
+  /* the floor: a five-star dining room after dark */
+  --ink-0: #070304;
+  --ink-1: #0b0506;
+  --ink-2: #150a0c;
+  --ink-3: #221114;
+  --wine: #2b0a10;
+  --velvet: #4a0f18;
+  --velvet-hi: #7a1826;
+  --bone: #f2e9da;
+  --bone-2: #cfc2ad;
+  --bone-3: #9a8c7a;
+  --brass: #c9a15a;
+  --candle: #f0a54a;
+  --paper: #efe6d2;
+  --paper-2: #e2d6bd;
+  --paper-ink: #1c1512;
+
+  /* the file: the same night under evidence light */
+  --evidence: #ffd60a;
+  --signal: #ff3b30;
+  --phosphor: #7ef0c8;
+  --steel-0: #05080a;
+  --steel-1: #0a1014;
+  --steel-2: #121b21;
+  --steel-3: #1d2a32;
+  --frost: #d5e7ea;
+  --frost-2: #8fa7ad;
+
+  --font-display: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, serif;
+  --font-label: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-hand: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-slam: cubic-bezier(0.2, 1.4, 0.3, 1);
+  --col: 44rem;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  --hazard: repeating-linear-gradient(-45deg, var(--evidence) 0 12px, #111 12px 24px);
+}
